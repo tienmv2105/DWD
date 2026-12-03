@@ -1,0 +1,71 @@
+.container{
+    display: grid;
+    grid: 
+        'head head head head head head'
+        'menu menu menu menu menu menu'
+        'sidebar sidebar sidebar main main main'
+        'sidebar sidebar sidebar main main main'
+        'sidebar sidebar sidebar main main main'
+        'footer footer footer footer footer footer';
+    gap: 10px;
+    /* background-color: darkgray; */
+}
+
+header img{
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+}
+
+header{
+    background-color: aqua;
+    grid-area: head;
+}
+
+header span{
+    font-size: 30px;
+    color: palevioletred;
+    font-weight: bold;
+    margin-left: 30%;
+    /* chinh cho chu o center */
+}
+
+nav{
+    background-color: antiquewhite;
+    grid-area: menu;
+}
+nav ul{
+    display: flex;
+    justify-content: space-around;
+    list-style-type: none;
+}
+
+nav ul li a{
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+nav ul li a:hover{
+    background-color: rgb(200, 255, 224);
+}
+
+.active{
+    background-color: red;
+}
+
+aside{
+    background-color: aquamarine;
+    grid-area: sidebar;
+}
+
+section{
+    background-color: plum;
+    grid-area: main;
+}
+
+footer{
+    background-color: chocolate;
+    grid-area: footer;
+    text-align: center;
+}

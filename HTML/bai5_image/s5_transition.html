@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S5 Transition</title>
+    <style>
+        div{
+            width: 200px;
+            height: 200px;
+            background-color: blue;
+            color: #000;
+        }
+
+        .tran1{
+            transition-property: width;
+            transition-duration: 2s;
+            transition-timing-function: linear;
+            transition-delay: 0ms;
+        }
+
+        .tran1:hover{
+            width: 600px;
+        }
+
+        .tran2{
+            transition-property: height;
+            transition-duration: 2s;
+            transition-timing-function: ease;
+            transition-delay: 0ms;
+        }
+
+        .tran2:hover{
+            height: 600px;
+        }
+        .tran3{
+            transition-property: all;
+            transition-duration: 2s;
+            transition-timing-function: ease;
+            transition-delay: 0ms;
+        }
+
+        .tran3:hover{
+            height: 600px;
+            width: 600px;
+        }
+    </style>
+</head>
+<body>
+    <div class="tran1">Transition-Width</div>
+    <br>
+    <div class="tran2">Transition-Height</div>
+    <br>
+    <div class="tran3">Transition-All</div>
+</body>
+</html>

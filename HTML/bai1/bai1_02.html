@@ -1,0 +1,47 @@
+<!-- ĐÚNG: có DOCTYPE, meta charset, meta viewport (Quy tắc vàng #1, Phần 3) -->
+<!DOCTYPE html>
+<!-- SAI (Quy tắc vàng #1, Phần 3): trang tiếng Việt nên khai báo lang="vi", không phải "en" -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SAI (đề bài, mục 1): tiêu đề cửa sổ phải là "Sử dụng các tag cơ bản", không phải "bai1.02" -->
+    <title>bai1.02</title>
+</head>
+<body>  
+    <!-- ĐÚNG: 1 thẻ h1 duy nhất, canh giữa, màu #006600. Dùng CSS text-align thay cho align="center" là cách hiện đại (Quy tắc vàng #6) -->
+    <h1 style="color: #006600; text-align: center;">Bài 02: Sử dụng các tag cơ bản (tt)</h1>
+    <!-- ĐÚNG: h2 sau h1, không nhảy cấp; màu #0000FF + gạch dưới. -->
+    <!-- GỢI Ý: text-align: left là mặc định, có thể bỏ cho gọn -->
+    <h2 style="color: #0000FF; text-align: left; text-decoration: underline;">Yêu cầu:</h2>
+    <!-- ĐÚNG: dòng 3 in đậm bằng font-weight -->
+    <p style="font-weight: bold;">Thiết kế trang web có nội dung sau:</p>
+    <!-- ĐÚNG: chữ #ff3399, nền #FECFFD, đậm, canh giữa (h2 vốn đã đậm sẵn, nhưng đề yêu cầu font-weight nên giữ cũng được). -->
+    <!-- GỢI Ý nhỏ: "#FECFFD ;" thừa dấu cách trước dấu ; -->
+    <h2 style="color: #ff3399; text-align: center; font-weight: bold; background-color: #FECFFD ;">MẸ !</h2>
+    <!-- ĐÚNG: nền vàng nhạt #FFFFCC bọc toàn bộ bài thơ bằng div. -->
+    <!-- NÊN SỬA (Quy tắc vàng #4 thụt lề): đặt <p> xuống dòng mới, thụt vào 4 dấu cách như 2 khổ dưới; bỏ dấu cách thừa trước dấu > -->
+    <div style="background-color: #FFFFCC;" ><p style="color: #0000FF; text-align: center; font-style: italic;">Mẹ là cả một trời thương <br>
+            Mẹ là cả một thiên đường trần gian <br>
+            <!-- SAI (Phần 4.2: không lạm dụng <br> để tạo khoảng cách): <br> sau </p> thừa, làm khổ 1 cách thước xa hơn 2 khổ kia. Xóa nó đi -->
+            Công ơn cha mẹ tựa biển trời </p> <br>
+        <!-- ĐÚNG theo đề (hr + width). LƯU Ý: thuộc tính width của hr đã cũ trong HTML5 (Quy tắc vàng #6); cách hiện đại: style="width: 200px;" -->
+        <hr width="200">
+        <!-- ĐÚNG: in nghiêng, canh giữa, màu khác khổ 1 (hình mẫu dùng màu đỏ nâu, nhưng đề chỉ yêu cầu 3 màu khác nhau nên hồng vẫn đạt) -->
+        <p style="color: #ff3399; text-align: center; font-style: italic;">
+            Làm sao báo hiếu hỡi người ơi? <br>
+            Nếu chưa báo hiếu đừng bất hiếu <br>
+            Bất hiếu làm ta khổ muôn đời.
+        </p>
+        <hr width="200">
+        <!-- ĐÚNG: khổ 3 màu thứ 3. GỢI Ý nhỏ: thiếu dấu cách sau dấu ; ("#006600;text-align"), nên viết đều tay như các dòng khác -->
+        <p style="color: #006600;text-align: center;font-style: italic;">
+            Một đời vốn liếng mẹ trao <br>
+            Mẹ cho tất cả mẹ nào giữ riêng <br>
+            Mẹ hiền như một bà tiên <br>
+            Mẹ theo con suốt hành trình con đi
+        </p>
+    </div>
+    <!-- GỢI Ý NÂNG CAO (Phần 5.3, không bắt buộc với bài này): 3 thẻ p lặp lại "text-align: center; font-style: italic;"; có thể gom vào <style> trong <head> với 1 class, ví dụ .kho-tho -->
+</body>
+</html>

@@ -1,0 +1,102 @@
+/* =========================================================
+   BƯỚC 1: KHAI BÁO THỨ TỰ LAYER (yếu → mạnh)
+   Đây là dòng quan trọng nhất. Thử đổi thứ tự để xem màu thay đổi.
+   ========================================================= */
+@layer reset, framework,base , components ;
+
+/* Nạp "thư viện" vào layer framework (phải đặt ở đầu file) */
+@import url("fake-bootstrap.css") layer(framework);
+
+
+/* ---------- Layer reset: xoá style mặc định ---------- */
+@layer reset {
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+}
+
+/* ---------- Layer base: style chung cho thẻ ---------- */
+@layer base {
+  body { font-family: sans-serif; max-width: 900px; margin: auto; padding: 16px; }
+  section { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin: 20px 0; }
+  .note { color: #555; font-size: 0.9rem; }
+  .demo { font-size: 1.5rem; font-weight: bold; }
+  details { background: #fffbe6; padding: 8px; border-radius: 6px; }
+  table { border-collapse: collapse; }
+  td, th { border: 1px solid #ccc; padding: 4px 12px; }
+
+  /* A1: id rất mạnh nhưng ở layer yếu */
+  #a1 { color: red; }
+
+  /* A3: !important ở layer TRƯỚC */
+  .a3 { color: rgb(225, 113, 15) !important; }
+}
+
+/* ---------- Layer components ---------- */
+@layer components {
+  /* A1: class yếu nhưng ở layer mạnh hơn → THẮNG */
+  .a1 { color: green; }
+
+  /* A2: id ở trong layer */
+  #a2 { color: red; }
+
+  /* A3: !important ở layer SAU → THUA (vì !important đảo ngược) */
+  .a3 { color: green !important ; }
+
+  /* A4: cùng layer → so specificity: id thắng class */
+  #a4 { color: purple; }
+  .a4 { color: green; }
+
+  /* A5: selector ngắn vẫn đè được thư viện */
+  .my-btn { background: crimson; }
+}
+
+/* ---------- KHÔNG thuộc layer nào → mạnh nhất ----------
+/* A2: class yếu nhưng ngoài layer → THẮNG #a2 ở trên */
+.a2 { color: blue; } */
+
+
+/* =========================================================
+   PHẦN B: ĐƠN VỊ VIEWPORT
+   ========================================================= */
+
+/* B2: 4 hộp so sánh */
+.vp-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+.vp {
+  display: grid; place-items: center;
+  color: white; font-size: 0.8rem; text-align: center;
+  overflow: hidden;
+}
+.vw   { width: 20vw;   height: 20vw;   background: teal; }
+.vh   { width: 20vh;   height: 20vh;   background: darkorange; }
+.vmin { width: 20vmin; height: 20vmin; background: purple; }
+.vmax { width: 20vmax; height: 20vmax; background: crimson; }
+
+/* B3: chữ co giãn: clamp(nhỏ nhất, mong muốn, lớn nhất) */
+.fluid-title {
+  font-size: clamp(1.2rem, 5vw, 3.5rem);
+  font-weight: bold;
+  margin: 0;
+}
+
+/* B4: hình vuông luôn vừa màn hình */
+.square {
+  width: 40vmin; height: 40vmin;
+  background: linear-gradient(135deg, purple, hotpink);
+  color: white; display: grid; place-items: center;
+  border-radius: 12px;
+}
+
+/* B5: bẫy 100vw */
+.trap-box { width: 60%; border: 3px dashed gray; overflow-x: auto; padding: 4px; }
+.bar { padding: 8px; margin: 4px 0; color: white; white-space: nowrap; }
+.bar-percent { width: 100%;  background: green; }
+.bar-vw      { width: 100vw; background: red; }
+
+/* B6: khối full màn hình */
+.hero {
+  height: 100vh;    /* dự phòng cho trình duyệt cũ */
+  height: 100dvh;   /* trình duyệt mới dùng dòng này */
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(teal, navy);
+  color: white;
+}

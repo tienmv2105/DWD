@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<!--
+    =====================================================================
+    FILE MẪU: TRANG WEB CĂN BẢN HOÀN CHỈNH (dùng để học tập)
+    =====================================================================
+    - Comment trong HTML được viết giữa  "<!" + "--"  và  "--" + ">"
+      (ở đây phải viết tách ra, vì nếu viết liền ký hiệu đóng thì comment này sẽ bị KẾT THÚC SỚM
+       -> QUY TẮC: không được viết ký hiệu đóng comment bên trong một comment.)
+      Trình duyệt KHÔNG hiển thị comment, chỉ người đọc code mới thấy.
+    - Trang này gồm 3 "ngôn ngữ":
+        + HTML : xây dựng KHUNG / NỘI DUNG (cái gì có trên trang)
+        + CSS  : TRANG TRÍ / BỐ CỤC (trông nó như thế nào)   -> trong thẻ <style>
+        + JS   : HÀNH VI / TƯƠNG TÁC (nó làm gì khi người dùng thao tác) -> trong thẻ <script>
+    - Xem file giai_thich.txt để hiểu sâu hơn từng mục.
+
+    DÒNG ĐẦU TIÊN <!DOCTYPE html>:
+    - Khai báo "loại tài liệu" (Document Type) -> báo cho trình duyệt đây là HTML5.
+    - KHÔNG phải là thẻ HTML, không có thẻ đóng.
+    - Luôn phải đặt ở dòng đầu tiên. Thiếu nó trình duyệt sẽ chạy ở "quirks mode"
+      (chế độ tương thích cũ) và hiển thị có thể bị sai.
+-->
+
+<!--
+    THẺ <html>: thẻ GỐC (root) chứa toàn bộ trang.
+    - Thuộc tính lang="vi": khai báo ngôn ngữ của trang là tiếng Việt
+      -> giúp Google, trình đọc màn hình (cho người khiếm thị), công cụ dịch hoạt động đúng.
+    - Bên trong <html> CHỈ có 2 con trực tiếp: <head> và <body>.
+-->
+<html lang="vi">
+
+<!--
+    =====================================================================
+    PHẦN <head>: THÔNG TIN VỀ TRANG (metadata) - KHÔNG hiển thị lên trang
+    =====================================================================
+    Chứa: bảng mã ký tự, tiêu đề tab, mô tả cho Google, CSS, icon...
+-->
+<head>
+    <!--
+        <meta charset="UTF-8">
+        - Bảng mã ký tự UTF-8: hỗ trợ tiếng Việt có dấu, emoji, mọi ngôn ngữ.
+        - Thiếu dòng này -> chữ "Việt Nam" có thể thành "Viá»‡t Nam" (lỗi font).
+        - Nên đặt đầu tiên trong <head>.
+        - <meta> là THẺ RỖNG (void element): không có nội dung, không có thẻ đóng.
+    -->
+    <meta charset="UTF-8">
+
+    <!--
+        <meta name="viewport" ...>
+        - Giúp trang hiển thị đúng trên ĐIỆN THOẠI (responsive).
+        - width=device-width : chiều rộng trang = chiều rộng màn hình thiết bị.
+        - initial-scale=1.0  : không phóng to / thu nhỏ khi vừa mở trang.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Mô tả ngắn về trang, Google thường hiển thị dòng này dưới kết quả tìm kiếm (SEO). -->
+    <meta name="description" content="Trang web mẫu căn bản dùng để học HTML, CSS và JavaScript.">
+
+    <!-- Tác giả của trang -->
+    <meta name="author" content="Học viên DWD">
+
+    <!--
+        <title>: chữ hiển thị trên TAB trình duyệt và khi lưu bookmark.
+        Mỗi trang BẮT BUỘC có đúng 1 thẻ <title>.
+    -->
+    <title>Trang Web Mẫu - Học HTML Căn Bản</title>
+
+    <!--
+        =================================================================
+        CSS NỘI BỘ (internal CSS) - viết trong thẻ <style>
+        =================================================================
+        Có 3 cách thêm CSS:
+          1. Inline   : <p style="color:red">           (viết thẳng vào thẻ)
+          2. Internal : <style> ... </style> trong <head> (cách dùng ở file này)
+          3. External : <link rel="stylesheet" href="style.css"> (file riêng - dùng trong dự án thật)
+
+        Cú pháp 1 quy tắc CSS:
+            bộ_chọn {
+                thuộc_tính: giá_trị;
+            }
+        Comment trong CSS viết giữa  /*  và  */
+    -->
+    <style>
+        /* ---------------------------------------------------------------
+           1. BIẾN CSS (CSS Variables / Custom Properties)
+           - Khai báo trong :root (đại diện cho thẻ <html>) để dùng ở mọi nơi.
+           - Tên biến bắt đầu bằng 2 dấu gạch ngang: --ten-bien
+           - Dùng biến bằng hàm var(--ten-bien)
+           - Lợi ích: muốn đổi màu toàn trang chỉ cần sửa 1 chỗ.
+           --------------------------------------------------------------- */
+        :root {
+            --mau-chinh: #2563eb;      /* Màu xanh dương (mã HEX: #RRGGBB) */
+            --mau-chinh-dam: #1e40af;  /* Màu xanh đậm hơn, dùng khi hover */
+            --mau-nen: #f8fafc;        /* Màu nền trang */
+            --mau-chu: #1e293b;        /* Màu chữ chính */
+            --mau-phu: #64748b;        /* Màu chữ phụ (xám) */
+            --bo-goc: 8px;             /* Độ bo góc dùng chung */
+            --do-rong-toi-da: 1100px;  /* Chiều rộng tối đa của nội dung */
+        }
+
+        /* ---------------------------------------------------------------
+           2. RESET CSS
+           - Bộ chọn * (universal selector) = chọn TẤT CẢ phần tử.
+           - Mỗi trình duyệt có margin/padding mặc định khác nhau -> đặt về 0
+             để trang hiển thị giống nhau trên mọi trình duyệt.
+           - box-sizing: border-box -> width/height ĐÃ BAO GỒM padding và border
+             (dễ tính toán kích thước hơn nhiều). Xem "Box Model" trong file txt.
+           --------------------------------------------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ---------------------------------------------------------------
+           3. BỘ CHỌN THẺ (type selector): chọn theo tên thẻ
+           --------------------------------------------------------------- */
+        body {
+            font-family: Arial, Helvetica, sans-serif; /* Danh sách font dự phòng: không có font đầu thì dùng font sau */
+            font-size: 16px;          /* Cỡ chữ gốc */
+            line-height: 1.6;         /* Chiều cao dòng = 1.6 lần cỡ chữ -> dễ đọc */
+            color: var(--mau-chu);    /* Dùng biến đã khai báo ở :root */
+            background-color: var(--mau-nen);
+        }
+
+        h1, h2, h3 {                  /* Nhóm bộ chọn: dùng dấu phẩy để áp dụng cho nhiều thẻ */
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        a {
+            color: var(--mau-chinh);
+            text-decoration: none;    /* Bỏ gạch chân mặc định của link */
+        }
+
+        /* Pseudo-class (lớp giả) :hover -> khi rê chuột lên phần tử */
+        a:hover {
+            text-decoration: underline;
+        }
+
+        img {
+            max-width: 100%;          /* Ảnh không bao giờ tràn ra ngoài khung chứa */
+            display: block;
+        }
+
+        /* ---------------------------------------------------------------
+           4. BỘ CHỌN CLASS (class selector): bắt đầu bằng dấu chấm .
+           - Một class có thể dùng cho NHIỀU phần tử.
+           - Một phần tử có thể có NHIỀU class: class="nut nut-vien"
+           --------------------------------------------------------------- */
+        .container {
+            max-width: var(--do-rong-toi-da); /* Không rộng quá 1100px */
+            margin: 0 auto;           /* margin trên-dưới 0, trái-phải auto -> CĂN GIỮA khối */
+            padding: 0 20px;          /* padding trên-dưới 0, trái-phải 20px */
+        }
+
+        /* ---------------------------------------------------------------
+           5. HEADER + THANH ĐIỀU HƯỚNG (dùng FLEXBOX)
+           --------------------------------------------------------------- */
+        .site-header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Đổ bóng: x y độ-mờ màu(rgba có độ trong suốt) */
+            position: sticky;         /* Dính lại ở trên cùng khi cuộn trang */
+            top: 0;
+            z-index: 100;             /* Thứ tự lớp: số lớn hơn nằm đè lên trên */
+        }
+
+        .header-inner {
+            display: flex;                    /* Bật Flexbox: các con xếp thành HÀNG NGANG */
+            justify-content: space-between;   /* Căn theo trục chính (ngang): đẩy 2 đầu ra xa nhau */
+            align-items: center;              /* Căn theo trục phụ (dọc): ở giữa */
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--mau-chinh);
+        }
+
+        /* Bộ chọn con cháu (descendant selector): ".nav ul" = thẻ ul NẰM TRONG .nav */
+        .nav ul {
+            display: flex;
+            gap: 24px;                /* Khoảng cách giữa các phần tử con trong flex */
+            list-style: none;         /* Bỏ dấu chấm tròn đầu dòng của danh sách */
+        }
+
+        .nav a {
+            color: var(--mau-chu);
+            font-weight: 500;
+            padding: 6px 0;
+            transition: color 0.2s;   /* Hiệu ứng chuyển màu mượt trong 0.2 giây */
+        }
+
+        .nav a:hover {
+            color: var(--mau-chinh);
+            text-decoration: none;
+        }
+
+        /* Nút menu cho điện thoại - mặc định ẨN, chỉ hiện trên màn hình nhỏ (xem @media cuối file) */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--bo-goc);
+            padding: 6px 12px;
+            font-size: 20px;
+            cursor: pointer;          /* Con trỏ chuột thành hình bàn tay */
+        }
+
+        /* ---------------------------------------------------------------
+           6. HERO (khu vực giới thiệu lớn đầu trang)
+           --------------------------------------------------------------- */
+        .hero {
+            /* linear-gradient: màu chuyển sắc. 135deg = hướng chéo */
+            background: linear-gradient(135deg, var(--mau-chinh), #7c3aed);
+            color: #ffffff;
+            text-align: center;       /* Căn giữa chữ */
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;             /* Độ trong suốt: 0 = trong suốt hoàn toàn, 1 = rõ hoàn toàn */
+            margin-bottom: 28px;
+        }
+
+        /* ---------------------------------------------------------------
+           7. NÚT BẤM (button) - tái sử dụng bằng class
+           --------------------------------------------------------------- */
+        .nut {
+            display: inline-block;    /* Nằm trên cùng hàng như chữ nhưng nhận được width/height/padding */
+            padding: 12px 28px;
+            border-radius: var(--bo-goc);
+            border: 2px solid transparent;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .nut:hover {
+            transform: translateY(-2px); /* Dịch lên trên 2px khi hover */
+            text-decoration: none;
+        }
+
+        .nut-trang {
+            background-color: #ffffff;
+            color: var(--mau-chinh);
+        }
+
+        .nut-chinh {
+            background-color: var(--mau-chinh);
+            color: #ffffff;
+        }
+
+        .nut-chinh:hover {
+            background-color: var(--mau-chinh-dam);
+        }
+
+        /* ---------------------------------------------------------------
+           8. SECTION chung
+           --------------------------------------------------------------- */
+        .section {
+            padding: 64px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--mau-phu);
+            margin-bottom: 40px;
+        }
+
+        /* Pseudo-class :nth-of-type(even) -> chọn các section ở vị trí CHẴN để đổi màu nền xen kẽ */
+        .section:nth-of-type(even) {
+            background-color: #ffffff;
+        }
+
+        /* ---------------------------------------------------------------
+           9. ABOUT - bố cục 2 cột bằng FLEXBOX
+           --------------------------------------------------------------- */
+        .about-inner {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-inner > * {            /* Bộ chọn con TRỰC TIẾP ">" : mọi con trực tiếp của .about-inner */
+            flex: 1;                  /* Mỗi cột chiếm phần bằng nhau */
+        }
+
+        .about-inner img {
+            border-radius: var(--bo-goc);
+        }
+
+        .about-inner ul {
+            margin: 12px 0 0 20px;    /* Viết tắt 4 giá trị: trên phải dưới trái (theo chiều kim đồng hồ) */
+        }
+
+        /* ---------------------------------------------------------------
+           10. CARD DỊCH VỤ - bố cục lưới bằng CSS GRID
+           --------------------------------------------------------------- */
+        .card-grid {
+            display: grid;            /* Bật Grid: chia bố cục theo HÀNG và CỘT */
+            /* Tạo các cột tự động: mỗi cột tối thiểu 250px, tối đa 1fr (1 phần bằng nhau).
+               Màn hình rộng -> 3 cột; hẹp -> 2 cột; điện thoại -> 1 cột. Không cần @media! */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--bo-goc);
+            padding: 28px;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        /* ---------------------------------------------------------------
+           11. BẢNG (table)
+           --------------------------------------------------------------- */
+        .table-wrap {
+            overflow-x: auto;         /* Bảng rộng quá thì cho cuộn ngang thay vì tràn trang */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse; /* Gộp viền các ô lại thành 1 đường (không bị viền đôi) */
+            background: #ffffff;
+        }
+
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 12px 16px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--mau-chinh);
+            color: #ffffff;
+        }
+
+        /* Đổi màu nền các hàng chẵn để dễ đọc (zebra stripes) */
+        tbody tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+
+        /* ---------------------------------------------------------------
+           12. FORM LIÊN HỆ
+           --------------------------------------------------------------- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 32px;
+            border-radius: var(--bo-goc);
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;           /* label chiếm cả dòng -> ô nhập nằm ở dòng dưới */
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        /* Bộ chọn thuộc tính (attribute selector): input có type="text" hoặc type="email" */
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--bo-goc);
+            font-size: 16px;
+            font-family: inherit;     /* Kế thừa font từ thẻ cha (mặc định ô nhập không kế thừa) */
+        }
+
+        /* :focus -> khi ô nhập đang được chọn / đang gõ */
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--mau-chinh);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .checkbox-group label {
+            display: inline;
+            font-weight: normal;
+            margin-right: 16px;
+        }
+
+        .form-message {
+            margin-top: 16px;
+            font-weight: bold;
+            color: #16a34a;           /* Màu xanh lá báo thành công */
+        }
+
+        /* ---------------------------------------------------------------
+           13. FOOTER
+           --------------------------------------------------------------- */
+        .site-footer {
+            background-color: var(--mau-chu);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 28px 0;
+            font-size: 14px;
+        }
+
+        .site-footer a {
+            color: #ffffff;
+        }
+
+        /* ---------------------------------------------------------------
+           14. RESPONSIVE - MEDIA QUERY
+           - @media (max-width: 768px) { ... }
+             = Các quy tắc bên trong CHỈ áp dụng khi màn hình rộng <= 768px (tablet, điện thoại).
+           - Quy tắc viết SAU sẽ GHI ĐÈ quy tắc viết trước (nếu cùng độ ưu tiên) -> nên đặt @media ở cuối.
+           --------------------------------------------------------------- */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;       /* Hiện nút menu ☰ */
+            }
+
+            .nav {
+                display: none;        /* Ẩn menu ngang */
+                position: absolute;   /* Định vị tuyệt đối so với phần tử cha có position (ở đây là header sticky) */
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            }
+
+            /* Khi JS thêm class "open" vào .nav -> hiện menu */
+            .nav.open {               /* ".nav.open" (viết liền) = phần tử có CẢ 2 class nav và open */
+                display: block;
+            }
+
+            .nav ul {
+                flex-direction: column; /* Đổi hướng flex: từ hàng ngang -> cột dọc */
+                gap: 0;
+                padding: 8px 20px;
+            }
+
+            .nav a {
+                display: block;
+                padding: 12px 0;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .about-inner {
+                flex-direction: column; /* 2 cột -> xếp chồng thành 1 cột */
+            }
+        }
+    </style>
+</head>
+
+<!--
+    =====================================================================
+    PHẦN <body>: NỘI DUNG HIỂN THỊ trên trang web
+    =====================================================================
+    Bố cục dùng các THẺ NGỮ NGHĨA (semantic tags) của HTML5:
+        <header>  : phần đầu trang (logo, menu)
+        <nav>     : khu vực điều hướng (menu)
+        <main>    : nội dung CHÍNH (mỗi trang chỉ có 1 thẻ <main>)
+        <section> : một phần/chủ đề của trang
+        <article> : nội dung độc lập (bài viết, thẻ sản phẩm...)
+        <aside>   : nội dung phụ (sidebar)
+        <footer>  : phần cuối trang
+    -> Thay vì dùng toàn <div>, thẻ ngữ nghĩa giúp code DỄ ĐỌC, tốt cho SEO và người khiếm thị.
+-->
+<body>
+
+    <!-- ===================== HEADER ===================== -->
+    <!--
+        class="site-header" : gán class để CSS chọn và trang trí.
+        Quy tắc đặt tên class: chữ thường, nối bằng dấu gạch ngang (kebab-case), có ý nghĩa.
+    -->
+    <header class="site-header">
+        <div class="container header-inner">  <!-- 1 phần tử có 2 class, cách nhau bằng dấu cách -->
+
+            <!--
+                Thẻ <a> (anchor) - tạo LIÊN KẾT.
+                href="#trang-chu" : dấu # trỏ đến phần tử có id="trang-chu" TRONG cùng trang.
+            -->
+            <a href="#trang-chu" class="logo">MyWeb</a>
+
+            <!--
+                <button>: nút bấm.
+                - id="menuToggle": ID là DUY NHẤT trong trang -> JavaScript dùng để tìm phần tử này.
+                - aria-label: mô tả cho trình đọc màn hình (vì nút chỉ có ký hiệu ☰, không có chữ).
+                - type="button": nút thường (không gửi form).
+            -->
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu">☰</button>
+
+            <nav class="nav" id="mainNav">
+                <!--
+                    <ul> (unordered list): danh sách KHÔNG thứ tự.
+                    <li> (list item): từng mục trong danh sách.
+                    Quy tắc: con trực tiếp của <ul> chỉ được là <li>.
+                -->
+                <ul>
+                    <li><a href="#trang-chu">Trang chủ</a></li>
+                    <li><a href="#gioi-thieu">Giới thiệu</a></li>
+                    <li><a href="#dich-vu">Dịch vụ</a></li>
+                    <li><a href="#bang-gia">Bảng giá</a></li>
+                    <li><a href="#lien-he">Liên hệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================== NỘI DUNG CHÍNH ===================== -->
+    <main>
+
+        <!-- ---------- HERO ---------- -->
+        <!-- id="trang-chu" : "đích đến" cho link href="#trang-chu" ở menu -->
+        <section class="hero" id="trang-chu">
+            <div class="container">
+                <!--
+                    Thẻ tiêu đề <h1> -> <h6>: h1 quan trọng nhất, h6 ít quan trọng nhất.
+                    Quy tắc: mỗi trang nên có DUY NHẤT 1 thẻ <h1>; không nhảy cấp (h1 rồi h3 bỏ qua h2).
+                -->
+                <h1>Chào mừng đến với trang web mẫu</h1>
+
+                <!-- <p> (paragraph): đoạn văn. <strong>: in đậm + nhấn mạnh về ý nghĩa. -->
+                <p>Đây là trang web căn bản để học <strong>HTML</strong>, <strong>CSS</strong> và <strong>JavaScript</strong>.</p>
+
+                <a href="#gioi-thieu" class="nut nut-trang">Bắt đầu tìm hiểu</a>
+            </div>
+        </section>
+
+        <!-- ---------- GIỚI THIỆU ---------- -->
+        <section class="section" id="gioi-thieu">
+            <div class="container about-inner">
+                <!--
+                    <img>: chèn ảnh - là THẺ RỖNG (không có thẻ đóng).
+                    - src   : đường dẫn ảnh (ở đây dùng ảnh trên mạng; có thể dùng ảnh trong máy: src="images/anh.jpg").
+                    - alt   : văn bản THAY THẾ khi ảnh lỗi + cho người khiếm thị. BẮT BUỘC nên có.
+                    - width/height : kích thước gốc, giúp trình duyệt giữ chỗ trước khi ảnh tải xong (tránh giật trang).
+                -->
+                <img src="https://picsum.photos/id/0/600/400"
+                     alt="Một chiếc laptop đặt trên bàn làm việc"
+                     width="600" height="400">
+
+                <div>
+                    <h2>Giới thiệu</h2>
+                    <!-- <em>: in nghiêng + nhấn mạnh. <br>: xuống dòng (thẻ rỗng) - chỉ dùng khi thật cần. -->
+                    <p>Trang này minh họa <em>cấu trúc chuẩn</em> của một website: header, menu,
+                       nội dung chính, bảng, form và footer.</p>
+
+                    <!-- <ol> (ordered list): danh sách CÓ thứ tự (1, 2, 3...) -->
+                    <ol>
+                        <li>HTML tạo cấu trúc</li>
+                        <li>CSS tạo giao diện</li>
+                        <li>JavaScript tạo tương tác</li>
+                    </ol>
+
+                    <!-- target="_blank": mở link ở TAB MỚI. rel="noopener noreferrer": bảo mật khi mở tab mới. -->
+                    <p>Tài liệu tham khảo:
+                        <a href="https://developer.mozilla.org/vi/docs/Web/HTML" target="_blank" rel="noopener noreferrer">MDN Web Docs</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- DỊCH VỤ (CARD) ---------- -->
+        <section class="section" id="dich-vu">
+            <div class="container">
+                <h2 class="section-title">Dịch vụ</h2>
+                <p class="section-subtitle">Những gì chúng tôi có thể làm cho bạn</p>
+
+                <div class="card-grid">
+                    <!-- <article>: mỗi card là một khối nội dung độc lập -->
+                    <article class="card">
+                        <div class="card-icon">🎨</div>
+                        <h3>Thiết kế giao diện</h3>
+                        <p>Thiết kế website đẹp, hiện đại, thân thiện với người dùng.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon">💻</div>
+                        <h3>Lập trình web</h3>
+                        <p>Xây dựng website chạy nhanh, chuẩn SEO, dễ bảo trì.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon">📱</div>
+                        <h3>Responsive</h3>
+                        <p>Hiển thị tốt trên máy tính, máy tính bảng và điện thoại.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- BẢNG GIÁ (TABLE) ---------- -->
+        <section class="section" id="bang-gia">
+            <div class="container">
+                <h2 class="section-title">Bảng giá</h2>
+                <p class="section-subtitle">Ví dụ về cách tạo bảng trong HTML</p>
+
+                <div class="table-wrap">
+                    <!--
+                        Cấu trúc bảng:
+                        <table>    : bảng
+                          <caption>: tiêu đề của bảng
+                          <thead>  : phần đầu bảng (hàng tiêu đề)
+                          <tbody>  : phần thân bảng (dữ liệu)
+                          <tfoot>  : phần chân bảng (tổng kết)
+                            <tr>   : table row - 1 hàng
+                              <th> : table header - ô tiêu đề (mặc định in đậm, căn giữa)
+                              <td> : table data - ô dữ liệu
+                        colspan="2": ô này GỘP 2 cột. (rowspan để gộp hàng)
+                    -->
+                    <table>
+                        <caption>Bảng giá dịch vụ năm 2026</caption>
+                        <thead>
+                            <tr>
+                                <th>Gói</th>
+                                <th>Mô tả</th>
+                                <th>Giá (VNĐ)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cơ bản</td>
+                                <td>Website 1 trang giới thiệu</td>
+                                <td>2.000.000</td>
+                            </tr>
+                            <tr>
+                                <td>Tiêu chuẩn</td>
+                                <td>Website 5 trang + responsive</td>
+                                <td>5.000.000</td>
+                            </tr>
+                            <tr>
+                                <td>Nâng cao</td>
+                                <td>Website bán hàng đầy đủ chức năng</td>
+                                <td>12.000.000</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2"><strong>Hỗ trợ miễn phí</strong></td>
+                                <td>12 tháng</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- LIÊN HỆ (FORM) ---------- -->
+        <section class="section" id="lien-he">
+            <div class="container">
+                <h2 class="section-title">Liên hệ</h2>
+                <p class="section-subtitle">Ví dụ về form nhập liệu</p>
+
+                <!--
+                    <form>: biểu mẫu thu thập dữ liệu.
+                    - action : địa chỉ (server) nhận dữ liệu khi gửi. Ở đây để "#" vì chưa có server.
+                    - method : cách gửi - "get" (dữ liệu hiện trên URL) hoặc "post" (gửi ẩn, dùng cho dữ liệu nhạy cảm).
+                -->
+                <form class="contact-form" id="contactForm" action="#" method="post">
+
+                    <div class="form-group">
+                        <!--
+                            <label for="hoTen"> liên kết với <input id="hoTen">:
+                            bấm vào chữ "Họ và tên" -> con trỏ tự nhảy vào ô nhập. Tốt cho khả năng truy cập.
+                            - name       : TÊN dữ liệu gửi lên server (server đọc theo name).
+                            - placeholder: chữ gợi ý mờ khi ô trống.
+                            - required   : BẮT BUỘC nhập, bỏ trống sẽ không gửi được (thuộc tính boolean - chỉ cần ghi tên).
+                        -->
+                        <label for="hoTen">Họ và tên</label>
+                        <input type="text" id="hoTen" name="hoTen" placeholder="Nguyễn Văn A" required>
+                    </div>
+
+                    <div class="form-group">
+                        <!-- type="email": trình duyệt tự kiểm tra định dạng email (phải có @) -->
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="ban@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <!-- <select>: danh sách thả xuống. <option>: từng lựa chọn. value: giá trị gửi lên server. -->
+                        <label for="goi">Gói quan tâm</label>
+                        <select id="goi" name="goi">
+                            <option value="co-ban">Cơ bản</option>
+                            <option value="tieu-chuan" selected>Tiêu chuẩn</option>
+                            <option value="nang-cao">Nâng cao</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <!--
+                            type="radio": chọn MỘT trong nhiều. Các radio cùng nhóm phải có CÙNG name.
+                            checked: được chọn sẵn.
+                        -->
+                        <p><strong>Liên hệ qua:</strong></p>
+                        <input type="radio" id="quaEmail" name="kenh" value="email" checked>
+                        <label for="quaEmail">Email</label>
+                        <input type="radio" id="quaDienThoai" name="kenh" value="dien-thoai">
+                        <label for="quaDienThoai">Điện thoại</label>
+                    </div>
+
+                    <div class="form-group">
+                        <!-- <textarea>: ô nhập NHIỀU DÒNG. rows: số dòng hiển thị. -->
+                        <label for="noiDung">Nội dung</label>
+                        <textarea id="noiDung" name="noiDung" rows="5" placeholder="Bạn cần hỗ trợ gì?"></textarea>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <!-- type="checkbox": ô tích, có thể chọn nhiều -->
+                        <input type="checkbox" id="dongY" name="dongY" required>
+                        <label for="dongY">Tôi đồng ý với điều khoản sử dụng</label>
+                    </div>
+
+                    <!-- type="submit": nút GỬI form -->
+                    <button type="submit" class="nut nut-chinh">Gửi liên hệ</button>
+
+                    <!-- Vùng hiển thị thông báo, ban đầu rỗng - JavaScript sẽ điền chữ vào -->
+                    <p class="form-message" id="formMessage"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <!-- &copy; là "HTML entity" (ký tự đặc biệt) -> hiển thị ký hiệu © -->
+            <p>&copy; <span id="namHienTai">2026</span> MyWeb. Trang mẫu dùng để học tập.</p>
+            <p><a href="#trang-chu">Lên đầu trang ↑</a></p>
+        </div>
+    </footer>
+
+    <!--
+        =====================================================================
+        JAVASCRIPT - đặt trong thẻ <script>
+        =====================================================================
+        TẠI SAO ĐẶT Ở CUỐI <body>?
+        - Trình duyệt đọc HTML từ trên xuống dưới. Nếu script đặt ở <head>, lúc chạy
+          các phần tử (nút, form...) CHƯA được tạo -> JS không tìm thấy -> lỗi.
+        - Đặt ở cuối thì toàn bộ HTML đã tải xong.
+        (Cách khác: <script src="main.js" defer></script> trong <head>.)
+
+        Comment trong JS:  // một dòng   hoặc   /* nhiều dòng */
+    -->
+    <script>
+        // ---------------------------------------------------------------
+        // 1. MENU TRÊN ĐIỆN THOẠI: bấm nút ☰ để hiện/ẩn menu
+        // ---------------------------------------------------------------
+
+        // document.getElementById("id") -> tìm phần tử theo id, trả về phần tử đó.
+        // const: khai báo hằng (biến không gán lại được). Dùng let nếu cần gán lại.
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNav = document.getElementById("mainNav");
+
+        // addEventListener("sự_kiện", hàm_xử_lý): "lắng nghe" sự kiện.
+        // Khi người dùng "click" vào nút -> chạy hàm bên trong.
+        // () => { ... } là "arrow function" (hàm mũi tên) - cách viết hàm ngắn gọn.
+        menuToggle.addEventListener("click", () => {
+            // classList.toggle("open"): nếu chưa có class "open" thì THÊM, có rồi thì XÓA.
+            // CSS ".nav.open { display:block }" sẽ làm menu hiện ra.
+            mainNav.classList.toggle("open");
+        });
+
+        // Bấm vào 1 link trong menu thì tự đóng menu lại
+        // querySelectorAll("bộ chọn CSS") -> lấy TẤT CẢ phần tử khớp, trả về danh sách.
+        const navLinks = document.querySelectorAll(".nav a");
+
+        // forEach: lặp qua từng phần tử trong danh sách
+        navLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                mainNav.classList.remove("open");
+            });
+        });
+
+        // ---------------------------------------------------------------
+        // 2. TỰ ĐỘNG CẬP NHẬT NĂM Ở FOOTER
+        // ---------------------------------------------------------------
+        // new Date() tạo đối tượng ngày giờ hiện tại; getFullYear() lấy năm (vd: 2026).
+        // textContent: thay đổi nội dung chữ của phần tử.
+        document.getElementById("namHienTai").textContent = new Date().getFullYear();
+
+        // ---------------------------------------------------------------
+        // 3. XỬ LÝ FORM LIÊN HỆ
+        // ---------------------------------------------------------------
+        const contactForm = document.getElementById("contactForm");
+        const formMessage = document.getElementById("formMessage");
+
+        // Sự kiện "submit" xảy ra khi bấm nút gửi (và các ô required đã hợp lệ).
+        // Tham số "event" chứa thông tin về sự kiện.
+        contactForm.addEventListener("submit", (event) => {
+            // preventDefault(): CHẶN hành vi mặc định (tải lại trang / gửi lên server)
+            // vì đây là trang mẫu, chưa có server để nhận dữ liệu.
+            event.preventDefault();
+
+            // .value: lấy giá trị người dùng đã nhập. trim(): bỏ khoảng trắng 2 đầu.
+            const hoTen = document.getElementById("hoTen").value.trim();
+
+            // Template literal: chuỗi trong dấu backtick ` ` , chèn biến bằng ${ten_bien}
+            formMessage.textContent = `Cảm ơn ${hoTen}! Chúng tôi đã nhận được liên hệ của bạn.`;
+
+            // console.log: in ra Console của trình duyệt (bấm F12 -> tab Console để xem). Dùng để debug.
+            console.log("Dữ liệu form:", {
+                hoTen: hoTen,
+                email: document.getElementById("email").value,
+                goi: document.getElementById("goi").value
+            });
+
+            // reset(): xóa trắng các ô trong form
+            contactForm.reset();
+        });
+    </script>
+
+</body>
+</html>

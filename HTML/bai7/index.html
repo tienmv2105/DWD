@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 7 - CSS mới</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 8. Scroll Timeline: thanh tiến độ chạy theo thanh cuộn -->
+  <div class="progress-bar"></div>
+
+  <h1>Session 7 – Tính năng mới của CSS</h1>
+  <p>Mở file <code>style.css</code>, sửa thử từng phần và xem trang thay đổi.</p>
+
+  <!-- 1. Subgrid -->
+  <section>
+    <h2>1. Subgrid</h2>
+    <p>Tiêu đề dài ngắn khác nhau nhưng nút bấm vẫn thẳng hàng.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Tiêu đề ngắn</h3>
+        <p>Nội dung card A.</p>
+        <button>Xem</button>
+      </div>
+      <div class="card">
+        <h3>Tiêu đề rất rất dài, dài đến mức phải xuống dòng</h3>
+        <p>Nội dung card B dài hơn một chút để thấy sự khác biệt.</p>
+        <button>Xem</button>
+      </div>
+      <div class="card">
+        <h3>Card C</h3>
+        <p>Ngắn.</p>
+        <button>Xem</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Flexbox Gap -->
+  <section>
+    <h2>2. Flexbox Gap</h2>
+    <div class="flex-gap">
+      <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span>
+    </div>
+  </section>
+
+  <!-- 3. Cascade Layers -->
+  <section>
+    <h2>3. Cascade Layers</h2>
+    <p>Selector <code>#demo-layer</code> mạnh hơn <code>.layer-text</code>,
+       nhưng chữ vẫn màu xanh lá vì layer <code>components</code> khai báo sau.</p>
+    <p id="demo-layer" class="layer-text">Tôi màu gì?</p>
+  </section>
+
+  <!-- 4. Viewport units -->
+  <section>
+    <h2>4. Đơn vị Viewport</h2>
+    <p>Kéo thay đổi kích thước cửa sổ trình duyệt để xem các hộp co giãn.</p>
+    <div class="vp-row">
+      <div class="vp vw">20vw</div>
+      <div class="vp vmin">20vmin</div>
+      <div class="vp vmax">20vmax</div>
+    </div>
+  </section>
+
+  <!-- 5. :has() -->
+  <section>
+    <h2>5. :has()</h2>
+    <p>Gõ email sai, cả khung form chuyển đỏ (chọn cha dựa vào con).</p>
+    <form class="has-form">
+      <input type="email" placeholder="ví dụ: abc@gmail.com">
+    </form>
+  </section>
+
+  <!-- 6. @when / @else: chưa trình duyệt nào hỗ trợ, chỉ xem code trong style.css -->
+
+  <!-- 7. accent-color + :focus-visible -->
+  <section>
+    <h2>7. accent-color &amp; :focus-visible</h2>
+    <label><input type="checkbox" checked> Checkbox</label>
+    <label><input type="radio" name="r" checked> Radio</label>
+    <input type="range">
+    <p>Click nút: không viền. Nhấn phím Tab tới nút: có viền.</p>
+    <button class="focus-btn">Nút thử focus</button>
+  </section>
+
+  <!-- 9. Nesting -->
+  <section>
+    <h2>9. Nesting</h2>
+    <nav class="nav">
+      <a href="#">Trang chủ</a>
+      <a href="#" class="active">Bài học</a>
+      <a href="#">Liên hệ</a>
+    </nav>
+  </section>
+
+  <p class="spacer">Cuộn xuống để thấy thanh tiến độ ở đầu trang chạy (Scroll Timeline).</p>
+</body>
+</html>

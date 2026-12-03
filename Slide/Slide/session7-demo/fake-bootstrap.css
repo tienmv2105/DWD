@@ -1,0 +1,7 @@
+/* Giả lập một thư viện như Bootstrap: selector rất dài, rất mạnh */
+.btn-group > .btn.btn-primary {
+  background: royalblue ;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+}

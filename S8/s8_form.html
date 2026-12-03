@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>s8 Form</title>
+    <style>
+        form{
+            border: solid green;
+            width: fit-content;
+            padding: 20px;
+            margin: auto;
+            box-shadow: 3px 3px 3px 3px rgb(155, 163, 255);
+            /* ===== CĂN NGAY HÀNG BẰNG CSS GRID ===== */
+            display: grid;                    /* bật chế độ lưới */
+            grid-template-columns: auto 1fr;  /* 2 cột: cột 1 rộng vừa chữ (nhãn), cột 2 chiếm phần còn lại (ô nhập) */
+            gap: 10px 15px;                   /* khoảng cách: 10px giữa các hàng, 15px giữa các cột */
+            align-items: center;              /* căn giữa theo chiều dọc trong mỗi hàng */
+        }
+        form label{
+            text-align: right;                /* nhãn sát về phía ô nhập (đổi thành left nếu muốn căn trái) */
+        }
+        .buttons{
+            grid-column: 2;                   /* ép nhóm nút vào cột 2, thẳng hàng với các ô */
+        }
+        input[type="submit"]{
+            background-color: aliceblue;
+            color: cadetblue;
+            font-weight: bold;
+            border-radius: 5px;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Register</h1>
+    <!--
+        Grid tự xếp từng phần tử con lần lượt: con thứ 1 -> cột 1, con thứ 2 -> cột 2, rồi xuống hàng.
+        => Viết theo cặp: <label> (cột 1) rồi đến ô nhập (cột 2).
+        - KHÔNG dùng <br>: <br> cũng bị tính là 1 ô, làm lệch lưới.
+        - Phần tử ẩn (input hidden, datalist) không chiếm ô nên không ảnh hưởng.
+        - for="x" trỏ tới id="x": bấm vào chữ là con trỏ nhảy vào ô.
+    -->
+    <form action="s8_welcome.html" method="get">
+        <input type="hidden">
+        <label for="name">Name*:</label>
+        <input id="name" type="text" placeholder="Enter your name" autofocus required pattern="[a-z]{3,}">
+        <label for="pass">Password:</label>
+        <input id="pass" type="password" placeholder="Enter your password">
+        <label for="email">Email:</label>
+        <input id="email" type="email" placeholder="Enter your email">
+        <label for="bday">Birthday:</label>
+        <input id="bday" type="date">
+        <label>Gender:</label>
+        <!-- Hàng có nhiều ô: bọc trong <div> để cả nhóm tính là 1 ô lưới -->
+        <div>
+            <input type="radio" name="gender">Male
+            <input type="radio" name="gender">Female
+        </div>
+        <label>Hobbies:</label>
+        <div>
+            <input type="checkbox" name="hob" value="Music">
+            <input type="checkbox" name="hob" value="Sport">
+            <input type="checkbox" name="hob" value="Sleep">
+        </div>
+        <label for="numb">Numb:</label>
+        <input id="numb" type="number" value="5" min="0" max="10">
+        <label for="range">Ranger:</label>
+        <input id="range" type="range" min="0" max="20" value="5">
+        <label for="week">Week:</label>
+        <input id="week" type="week">
+        <label for="month">Month:</label>
+        <input id="month" type="month">
+        <label for="time">Time:</label>
+        <input id="time" type="time">
+        <label for="city">City:</label>
+        <select name="" id="city">
+            <option value="SG">Sai Gon</option>
+            <option value="Hue">Hue</option>
+            <option value="HN">Ha Noi</option>
+        </select>
+        <label for="dl">Datalist:</label>
+        <input id="dl" type="text" list="myList">
+        <datalist id="myList">
+            <option value="SG">Sai Gon</option>
+            <option value="Hue">Hue</option>
+            <option value="HN">Ha Noi</option>
+        </datalist>
+        <label for="comment">Comment:</label>
+        <textarea name="" id="comment" rows="5" cols="30"></textarea>
+        <!-- Không có nhãn đi kèm nên dùng class .buttons để đặt vào cột 2 -->
+        <div class="buttons">
+            <input type="reset" value="Reset">
+            <input type="submit" value="Register">
+        </div>
+    </form>
+</body>
+</html>

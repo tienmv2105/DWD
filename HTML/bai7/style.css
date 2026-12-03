@@ -1,0 +1,87 @@
+/* 3. Cascade Layers: khai báo thứ tự trước, layer sau thắng layer trước */
+@layer base, components;
+
+body { font-family: sans-serif; max-width: 900px; margin: auto; padding: 16px; }
+section { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin: 24px 0; }
+
+/* ---------- 1. Subgrid ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.card {
+  display: grid;
+  grid-row: span 3;              /* mỗi card chiếm 3 hàng của cha */
+  grid-template-rows: subgrid;   /* thử xoá dòng này → nút bị lệch */
+  background: #f0f4ff;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+/* ---------- 2. Flexbox Gap ---------- */
+.flex-gap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;                     /* thử đổi 5px / 50px */
+}
+.flex-gap span { background: orange; padding: 16px 24px; }
+
+/* ---------- 3. Cascade Layers ---------- */
+@layer base {
+  #demo-layer { color: red; }    /* specificity cao nhưng ở layer thấp */
+}
+@layer components {
+  .layer-text { color: green; font-weight: bold; }
+}
+
+/* ---------- 4. Viewport units ---------- */
+.vp-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.vp { display: grid; place-items: center; color: white; }
+.vw   { width: 20vw;   height: 20vw;   background: teal; }
+.vmin { width: 20vmin; height: 20vmin; background: purple; }
+.vmax { width: 20vmax; height: 20vmax; background: crimson; }
+
+/* ---------- 5. :has() ---------- */
+.has-form { padding: 12px; border: 3px solid #ccc; }
+.has-form:has(input:invalid) { border-color: red; background: #ffecec; }
+
+/* ---------- 6. @when / @else (CHƯA được trình duyệt hỗ trợ, chỉ để đọc) ----------
+@when media(max-width: 769px) {
+  .cards { grid-template-columns: 1fr; }
+} @else {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
+*/
+
+/* ---------- 7. accent-color + :focus-visible ---------- */
+input[type="checkbox"], input[type="radio"], input[type="range"] {
+  accent-color: hotpink;         /* thử đổi màu khác */
+}
+.focus-btn:focus:not(:focus-visible) { outline: none; }
+.focus-btn:focus-visible { outline: 3px solid blue; }
+
+/* ---------- 8. Scroll Timeline ---------- */
+.progress-bar {
+  position: fixed; top: 0; left: 0;
+  height: 6px; background: royalblue;
+  animation: grow linear;
+  animation-timeline: scroll();  /* phải đặt SAU "animation" */
+}
+@keyframes grow { from { width: 0; } to { width: 100%; } }
+.spacer { height: 100vh; }
+
+/* ---------- 9. Nesting ---------- */
+.nav {
+  display: flex;
+  gap: 16px;
+  background: #333;
+  padding: 12px;
+
+  a {                            /* = .nav a */
+    color: white;
+    text-decoration: none;
+    &:hover { color: yellow; }   /* = .nav a:hover */
+    &.active { border-bottom: 2px solid yellow; } /* = .nav a.active */
+  }
+}

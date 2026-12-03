@@ -1,0 +1,28 @@
+body {
+    font-family: sans-serif; 
+    max-width: 900px;
+    margin: auto;
+    padding: 16px;
+}
+
+section{
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 24px 0;
+}
+
+.cards{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 12px;
+}
+.card{
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    background: #f0f4ff;
+    padding: 8px;
+    border-radius:  8px;
+}

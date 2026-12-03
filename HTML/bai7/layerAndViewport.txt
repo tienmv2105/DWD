@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cascade Layers &amp; Viewport</title>
+  <link rel="stylesheet" href="layers-viewport.css">
+</head>
+<body>
+  <h1>Cascade Layers &amp; Đơn vị Viewport</h1>
+  <p>Mỗi ví dụ: tự <b>dự đoán</b> màu trước, rồi bấm "Xem đáp án".
+     Sau đó mở <code>layers-viewport.css</code> sửa thử.</p>
+
+  <!-- ================= PHẦN A: CASCADE LAYERS ================= -->
+  <h2>A. Cascade Layers</h2>
+
+  <section>
+    <h3>A1. Layer sau thắng layer trước</h3>
+    <p class="note">#a1 (id, mạnh) ở layer <code>base</code> → đỏ.<br>
+       .a1 (class, yếu) ở layer <code>components</code> → xanh lá.</p>
+    <p id="a1" class="a1 demo">Tôi màu gì?</p>
+    <details><summary>Xem đáp án</summary>
+      <b>Xanh lá.</b> <code>components</code> khai báo sau <code>base</code>,
+      nên thắng luôn, không cần so selector.
+      <br>🧪 Đổi dòng đầu CSS thành <code>@layer reset, framework, components, base;</code> → thành đỏ.
+    </details>
+  </section>
+
+  <section>
+    <h3>A2. CSS không có layer là mạnh nhất</h3>
+    <p class="note">#a2 (id) ở layer <code>components</code> → đỏ.<br>
+       .a2 (class) <b>không thuộc layer nào</b> → xanh dương.</p>
+    <p id="a2" class="a2 demo">Tôi màu gì?</p>
+    <details><summary>Xem đáp án</summary>
+      <b>Xanh dương.</b> CSS ngoài layer luôn thắng CSS trong layer, dù selector yếu hơn.
+    </details>
+  </section>
+
+  <section>
+    <h3>A3. <code>!important</code> đảo ngược thứ tự</h3>
+    <p class="note">.a3 ở <code>base</code>: đỏ <code>!important</code>.<br>
+       .a3 ở <code>components</code>: xanh lá <code>!important</code>.</p>
+    <p class="a3 demo">Tôi màu gì?</p>
+    <details><summary>Xem đáp án</summary>
+      <b>Đỏ.</b> Với <code>!important</code>, layer <b>đứng trước</b> lại thắng.
+    </details>
+  </section>
+
+  <section>
+    <h3>A4. Cùng một layer → quay về luật specificity</h3>
+    <p class="note">Cả hai cùng ở <code>components</code>:
+       #a4 (id) → tím, .a4 (class) → xanh lá, .a4 viết sau.</p>
+    <p id="a4" class="a4 demo">Tôi màu gì?</p>
+    <details><summary>Xem đáp án</summary>
+      <b>Tím.</b> Cùng layer nên so specificity như thường: id mạnh hơn class.
+    </details>
+  </section>
+
+  <section>
+    <h3>A5. Đè CSS của thư viện (Bootstrap giả lập)</h3>
+    <p class="note">File <code>fake-bootstrap.css</code> được nạp vào layer <code>framework</code>
+       với selector <code>.btn-group &gt; .btn.btn-primary</code> → xanh dương.<br>
+       Ta chỉ viết <code>.my-btn</code> trong layer <code>components</code> → đỏ thẫm.</p>
+    <div class="btn-group">
+      <button class="btn btn-primary my-btn">Nút của tôi</button>
+    </div>
+    <details><summary>Xem đáp án</summary>
+      <b>Đỏ thẫm.</b> Không cần selector dài, không cần <code>!important</code>.
+    </details>
+  </section>
+
+  <!-- ================= PHẦN B: VIEWPORT ================= -->
+  <h2>B. Đơn vị Viewport</h2>
+
+  <section>
+    <h3>B1. Bảng đo trực tiếp</h3>
+    <p class="note">Kéo thay đổi kích thước cửa sổ, các số sẽ tự cập nhật.</p>
+    <table>
+      <tr><th>Đơn vị</th><th>Bằng bao nhiêu px lúc này</th></tr>
+      <tr><td>Viewport</td><td id="out-size"></td></tr>
+      <tr><td>1vw</td><td data-unit="1vw"></td></tr>
+      <tr><td>1vh</td><td data-unit="1vh"></td></tr>
+      <tr><td>1vmin</td><td data-unit="1vmin"></td></tr>
+      <tr><td>1vmax</td><td data-unit="1vmax"></td></tr>
+      <tr><td>100vh (cũ)</td><td data-unit="100vh"></td></tr>
+      <tr><td>100svh (nhỏ)</td><td data-unit="100svh"></td></tr>
+      <tr><td>100lvh (lớn)</td><td data-unit="100lvh"></td></tr>
+      <tr><td>100dvh (động)</td><td data-unit="100dvh"></td></tr>
+    </table>
+    <p class="note">Trên máy tính, 4 dòng cuối bằng nhau. Mở DevTools (Cmd+Option+I) →
+       bật chế độ điện thoại để thấy chúng khác nhau trên mobile thật.</p>
+  </section>
+
+  <section>
+    <h3>B2. So sánh 4 hộp 20 đơn vị</h3>
+    <p class="note">Kéo cửa sổ thành <b>thấp và rộng</b>, rồi <b>cao và hẹp</b>:
+       để ý hộp vmin luôn nhỏ nhất, vmax luôn lớn nhất.</p>
+    <div class="vp-row">
+      <div class="vp vw"   data-box>20vw</div>
+      <div class="vp vh"   data-box>20vh</div>
+      <div class="vp vmin" data-box>20vmin</div>
+      <div class="vp vmax" data-box>20vmax</div>
+    </div>
+  </section>
+
+  <section>
+    <h3>B3. Chữ co giãn theo màn hình: <code>clamp()</code> + <code>vw</code></h3>
+    <p class="fluid-title">Tôi to nhỏ theo độ rộng cửa sổ</p>
+    <p class="note">Nhỏ nhất 1.2rem, lớn nhất 3.5rem, ở giữa thì bằng 5vw.</p>
+  </section>
+
+  <section>
+    <h3>B4. Hình vuông luôn vừa màn hình: <code>vmin</code></h3>
+    <div class="square">40vmin</div>
+    <p class="note">Xoay ngang/dọc (hoặc kéo cửa sổ) cũng không bao giờ bị tràn.</p>
+  </section>
+
+  <section>
+    <h3>B5. Bẫy <code>100vw</code></h3>
+    <div class="trap-box">
+      <div class="bar bar-percent">width: 100% → vừa khít khung</div>
+      <div class="bar bar-vw">width: 100vw → tràn ra ngoài khung (có thanh cuộn ngang)</div>
+    </div>
+    <p class="note"><code>vw</code> luôn tính theo cả cửa sổ, không theo khung cha.
+       Muốn rộng full thì dùng <code>100%</code>.</p>
+  </section>
+
+  <section class="hero">
+    <h3>B6. Khối full màn hình: <code>100dvh</code></h3>
+    <p>Khối này cao đúng bằng màn hình. Trên điện thoại, nó không bị thanh địa chỉ che,
+       nhờ <code>dvh</code> thay vì <code>vh</code>.</p>
+    <button>Nút ở cuối khối</button>
+  </section>
+
+  <script>
+    // Đo giá trị px thật của từng đơn vị bằng một thẻ div ẩn
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;';
+    document.body.append(probe);
+
+    function px(unit) {
+      probe.style.width = unit;
+      return probe.getBoundingClientRect().width.toFixed(1) + 'px';
+    }
+
+    function update() {
+      document.getElementById('out-size').textContent =
+        window.innerWidth + ' × ' + window.innerHeight + ' px';
+      document.querySelectorAll('[data-unit]').forEach(td => {
+        td.textContent = px(td.dataset.unit);
+      });
+      document.querySelectorAll('[data-box]').forEach(box => {
+        const name = box.className.split(' ')[1];
+        box.textContent = '20' + name + ' = ' + Math.round(box.offsetWidth) + 'px';
+      });
+    }
+
+    update();
+    window.addEventListener('resize', update);
+  </script>
+</body>
+</html>

@@ -1,0 +1,770 @@
+=====================================================================
+        GIẢI THÍCH CHI TIẾT FILE index.html - TRANG WEB CĂN BẢN
+=====================================================================
+
+Cách dùng tài liệu này:
+  - Mở index.html bằng trình duyệt (nhấp đúp file) để xem kết quả.
+  - Mở index.html bằng VS Code để đọc code + comment.
+  - Đọc file này song song để hiểu sâu hơn từng khái niệm.
+  - Thử SỬA code -> lưu -> F5 (tải lại trình duyệt) để xem thay đổi.
+    Đây là cách học nhanh nhất.
+
+MỤC LỤC
+  PHẦN 1. TỔNG QUAN: WEB HOẠT ĐỘNG THẾ NÀO
+  PHẦN 2. HTML - CÁC KHÁI NIỆM CỐT LÕI
+  PHẦN 3. CẤU TRÚC MỘT TRANG HTML CHUẨN
+  PHẦN 4. CÁC THẺ HTML ĐÃ DÙNG TRONG FILE MẪU
+  PHẦN 5. CSS - TRANG TRÍ GIAO DIỆN
+  PHẦN 6. BOX MODEL - MÔ HÌNH HỘP
+  PHẦN 7. BỐ CỤC: DISPLAY, FLEXBOX, GRID, POSITION
+  PHẦN 8. RESPONSIVE - HIỂN THỊ TRÊN MỌI THIẾT BỊ
+  PHẦN 9. JAVASCRIPT CĂN BẢN TRONG FILE MẪU
+  PHẦN 10. QUY TẮC VÀNG KHI VIẾT CODE (BEST PRACTICES)
+  PHẦN 11. LỖI THƯỜNG GẶP CỦA NGƯỜI MỚI
+  PHẦN 12. BÀI TẬP TỰ LUYỆN
+  PHẦN 13. TÀI LIỆU THAM KHẢO
+
+
+=====================================================================
+PHẦN 1. TỔNG QUAN: WEB HOẠT ĐỘNG THẾ NÀO
+=====================================================================
+
+1.1. Trình duyệt (browser) là gì?
+  Là phần mềm (Chrome, Edge, Firefox, Safari...) có nhiệm vụ ĐỌC code
+  HTML/CSS/JS rồi VẼ ra giao diện mà bạn nhìn thấy.
+
+1.2. Khi bạn mở một trang web:
+  1) Trình duyệt gửi yêu cầu (request) đến máy chủ (server).
+  2) Server trả về file HTML (response).
+  3) Trình duyệt đọc HTML từ TRÊN XUỐNG DƯỚI, gặp CSS thì tải CSS,
+     gặp JS thì tải và chạy JS.
+  4) Trình duyệt dựng ra "cây DOM" (xem 9.1) và hiển thị trang.
+  Với file trên máy (mở trực tiếp index.html) thì không cần server,
+  trình duyệt đọc file luôn - đường dẫn sẽ có dạng file:///...
+
+1.3. Bộ ba của web - ví dụ ngôi nhà:
+  +-------------+-----------------------+-------------------------------+
+  | Ngôn ngữ    | Vai trò               | Ví dụ ngôi nhà                |
+  +-------------+-----------------------+-------------------------------+
+  | HTML        | Cấu trúc, nội dung    | Móng, tường, cột, cửa         |
+  | CSS         | Giao diện, bố cục     | Sơn, nội thất, trang trí      |
+  | JavaScript  | Hành vi, tương tác    | Điện, nước, cửa tự động       |
+  +-------------+-----------------------+-------------------------------+
+  Nguyên tắc: TÁCH BIỆT vai trò. Không dùng HTML để trang trí
+  (ví dụ: <h3 align="right">, <font color="red"> là cách CŨ, nên dùng CSS).
+
+
+=====================================================================
+PHẦN 2. HTML - CÁC KHÁI NIỆM CỐT LÕI
+=====================================================================
+
+2.1. HTML là gì?
+  HTML = HyperText Markup Language = Ngôn ngữ ĐÁNH DẤU siêu văn bản.
+  - "Đánh dấu" (markup): dùng các THẺ để đánh dấu nội dung là gì
+    (đây là tiêu đề, đây là đoạn văn, đây là ảnh...).
+  - HTML KHÔNG phải ngôn ngữ lập trình (không có biến, vòng lặp, điều kiện).
+  - Phiên bản hiện tại: HTML5 (HTML Living Standard).
+
+2.2. Thẻ (tag)
+  Viết trong cặp dấu < >. Đa số thẻ đi theo cặp:
+      <p>Nội dung</p>
+      ^thẻ mở      ^thẻ đóng (có dấu /)
+
+2.3. Phần tử (element)
+  Phần tử = thẻ mở + nội dung + thẻ đóng.
+      <p>Xin chào</p>    <- cả dòng này là MỘT phần tử p
+
+2.4. Thẻ rỗng (void / empty element)
+  Không có nội dung, KHÔNG có thẻ đóng:
+      <br>  <hr>  <img>  <input>  <meta>  <link>
+  Viết <br> hay <br /> đều đúng trong HTML5 (dạng <br /> là thói quen từ XHTML).
+
+2.5. Thuộc tính (attribute)
+  Thông tin bổ sung cho thẻ, luôn viết ở THẺ MỞ:
+      <a href="https://google.com" target="_blank">Google</a>
+         ^tên  ^giá trị
+  Quy tắc:
+  - Dạng: ten="gia tri"  (nên luôn dùng dấu nháy kép).
+  - Một thẻ có thể có nhiều thuộc tính, cách nhau bằng dấu cách.
+  - Thuộc tính boolean: chỉ cần ghi tên là có hiệu lực:
+      required, checked, selected, disabled, readonly
+  Thuộc tính dùng được cho MỌI thẻ (global attributes):
+      id, class, style, title, lang, hidden, data-*
+
+2.6. Lồng thẻ (nesting) - QUY TẮC QUAN TRỌNG
+  Thẻ mở sau thì phải đóng trước (giống búp bê Nga):
+      ĐÚNG:  <p>Chữ <strong>đậm</strong></p>
+      SAI :  <p>Chữ <strong>đậm</p></strong>
+  Quan hệ giữa các phần tử:
+      - Cha (parent) / Con (child): thẻ chứa / thẻ được chứa trực tiếp
+      - Anh em (sibling): cùng một cha
+      - Tổ tiên / Con cháu (ancestor / descendant): chứa ở mọi cấp
+  Thụt lề (indent) mỗi cấp 2 hoặc 4 dấu cách để dễ nhìn cấu trúc.
+
+2.7. Comment (chú thích)
+      HTML: <!-- chú thích -->
+      CSS : /* chú thích */
+      JS  : // một dòng      /* nhiều dòng */
+  Trình duyệt bỏ qua comment.
+  QUY TẮC: không viết ký hiệu đóng --> bên trong một comment HTML, và
+  không lồng comment trong comment - comment sẽ bị kết thúc sớm, phần
+  chữ còn lại hiện ra trên trang.
+  LƯU Ý: comment HTML vẫn nhìn thấy được
+  khi người khác bấm "View Page Source" -> không ghi mật khẩu vào comment.
+
+2.8. Khoảng trắng
+  HTML gộp nhiều dấu cách / xuống dòng liên tiếp thành MỘT dấu cách.
+  Muốn xuống dòng dùng <br>, muốn đoạn mới dùng <p>, muốn giữ nguyên
+  khoảng trắng dùng <pre>. Muốn cách xa nhau -> dùng CSS (margin/padding).
+
+2.9. HTML Entity (ký tự đặc biệt)
+  Một số ký tự trùng với cú pháp HTML phải viết bằng mã:
+      &lt;    ->  <          &gt;    ->  >
+      &amp;   ->  &          &quot;  ->  "
+      &nbsp;  ->  dấu cách không bị ngắt dòng
+      &copy;  ->  ©          &reg;   ->  ®
+
+2.10. HTML không phân biệt hoa thường với tên thẻ (<P> = <p>),
+  nhưng QUY ƯỚC là viết CHỮ THƯỜNG toàn bộ.
+
+
+=====================================================================
+PHẦN 3. CẤU TRÚC MỘT TRANG HTML CHUẨN
+=====================================================================
+
+  <!DOCTYPE html>                 <- 1. Khai báo HTML5
+  <html lang="vi">                <- 2. Thẻ gốc + ngôn ngữ
+  <head>                          <- 3. Thông tin trang (không hiển thị)
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Tiêu đề tab</title>
+      <link rel="stylesheet" href="style.css">
+  </head>
+  <body>                          <- 4. Nội dung hiển thị
+      ...
+      <script src="main.js"></script>
+  </body>
+  </html>
+
+  Trong VS Code: gõ dấu ! rồi nhấn Tab -> tự sinh khung này (Emmet).
+
+3.1. <!DOCTYPE html>
+  - Báo cho trình duyệt dùng chuẩn HTML5 ("standards mode").
+  - Thiếu -> "quirks mode": trình duyệt bắt chước cách hiển thị của
+    trình duyệt rất cũ, CSS có thể sai (nhất là box model).
+
+3.2. <head> chứa gì?
+  <meta charset="UTF-8">      Bảng mã - để hiển thị tiếng Việt.
+  <meta name="viewport">      Hiển thị đúng trên điện thoại.
+  <meta name="description">   Mô tả trang cho Google (SEO).
+  <title>                     Tên tab trình duyệt, tên khi bookmark,
+                              tiêu đề trên kết quả Google.
+  <link rel="stylesheet">     Gắn file CSS ngoài.
+  <link rel="icon">           Icon nhỏ trên tab (favicon).
+  <style>                     CSS viết trực tiếp.
+  <script>                    JavaScript (thường dùng kèm defer).
+
+3.3. <body>
+  Mọi thứ người dùng nhìn thấy: chữ, ảnh, nút, form...
+  Mỗi trang chỉ có 1 <head> và 1 <body>.
+
+
+=====================================================================
+PHẦN 4. CÁC THẺ HTML ĐÃ DÙNG TRONG FILE MẪU
+=====================================================================
+
+4.1. THẺ NGỮ NGHĨA (Semantic HTML5)
+  "Ngữ nghĩa" = tên thẻ nói lên Ý NGHĨA của nội dung.
+  +-----------+-------------------------------------------------------+
+  | <header>  | Phần đầu (trang hoặc của 1 section): logo, menu       |
+  | <nav>     | Khối điều hướng chính (menu)                          |
+  | <main>    | Nội dung chính, duy nhất 1 thẻ/trang                  |
+  | <section> | Một phần theo chủ đề, thường có tiêu đề h2            |
+  | <article> | Nội dung độc lập, tách ra vẫn có nghĩa (bài viết,     |
+  |           | bình luận, thẻ sản phẩm)                              |
+  | <aside>   | Nội dung phụ, liên quan gián tiếp (sidebar, quảng cáo)|
+  | <footer>  | Phần cuối: bản quyền, liên hệ, link phụ               |
+  | <div>     | Khối CHUNG CHUNG, không ý nghĩa - dùng để nhóm, bố cục|
+  | <span>    | Như div nhưng là phần tử nội dòng (inline)            |
+  +-----------+-------------------------------------------------------+
+  Vì sao nên dùng?
+   - Code dễ đọc: nhìn <nav> biết ngay là menu, nhìn <div> thì không.
+   - SEO: Google hiểu cấu trúc trang tốt hơn.
+   - Accessibility (khả năng truy cập): trình đọc màn hình cho người
+     khiếm thị có thể nhảy thẳng tới <main>, <nav>...
+  Quy tắc: chỉ dùng <div> khi KHÔNG có thẻ ngữ nghĩa nào phù hợp.
+
+4.2. TIÊU ĐỀ & VĂN BẢN
+  <h1>...<h6>  Tiêu đề 6 cấp. Quy tắc:
+               - 1 trang chỉ nên có 1 <h1> (chủ đề chính của trang).
+               - Không nhảy cấp (h2 -> h4).
+               - Không chọn h vì "chữ to" - cỡ chữ hãy chỉnh bằng CSS.
+  <p>          Đoạn văn. Không được lồng <p> trong <p>, không đặt
+               <div>, <ul>, <h1> trong <p>.
+  <br>         Xuống dòng (trong địa chỉ, bài thơ). Không lạm dụng để
+               tạo khoảng cách.
+  <hr>         Đường kẻ ngang phân cách chủ đề.
+  <strong>     In đậm + NHẤN MẠNH QUAN TRỌNG (ngữ nghĩa).
+  <b>          Chỉ in đậm (thuần hình thức).
+  <em>         In nghiêng + nhấn giọng (ngữ nghĩa).
+  <i>          Chỉ in nghiêng (thuật ngữ, tên riêng nước ngoài).
+  <span>       Bọc một đoạn chữ nhỏ để gắn class/id/style.
+
+4.3. LIÊN KẾT <a>
+  <a href="ĐÍCH">Chữ hiển thị</a>
+  Các loại href:
+   - URL tuyệt đối : href="https://google.com"
+   - Đường dẫn tương đối: href="about.html", href="pages/lienhe.html",
+                     href="../index.html" (.. = lên 1 thư mục cha)
+   - Neo trong trang : href="#lien-he"  -> nhảy tới phần tử id="lien-he"
+   - Email           : href="mailto:ban@example.com"
+   - Điện thoại      : href="tel:0901234567"
+  target="_blank"  mở ở tab mới. Luôn kèm rel="noopener noreferrer"
+                   để trang mới không điều khiển được trang của bạn
+                   (lỗ hổng bảo mật "tabnabbing").
+
+4.4. ẢNH <img>
+  <img src="duong-dan" alt="mô tả" width="600" height="400">
+  - src : đường dẫn ảnh (tương đối hoặc tuyệt đối như link).
+  - alt : BẮT BUỘC về mặt chất lượng. Hiển thị khi ảnh lỗi, được đọc
+          cho người khiếm thị, giúp Google hiểu ảnh.
+          Ảnh chỉ để trang trí -> alt="" (rỗng, nhưng vẫn phải có).
+  - width/height: giúp trình duyệt chừa chỗ trước, tránh trang bị
+          "nhảy" khi ảnh tải xong (lỗi CLS).
+  Định dạng: .jpg (ảnh chụp), .png (ảnh có nền trong suốt), .svg
+  (icon, logo - vector không vỡ), .webp (nhẹ, hiện đại), .gif (ảnh động).
+
+4.5. DANH SÁCH
+  <ul>  Danh sách không thứ tự (dấu chấm tròn) - dùng cho menu.
+  <ol>  Danh sách có thứ tự (1, 2, 3). Thuộc tính type="A", start="5".
+  <li>  Mục danh sách. Con trực tiếp của ul/ol CHỈ được là li.
+  <dl>, <dt>, <dd>  Danh sách định nghĩa (thuật ngữ - giải thích).
+  Menu website hầu như luôn là <nav><ul><li><a>...</a></li></ul></nav>.
+
+4.6. BẢNG <table>
+  <table>
+    <caption>Tên bảng</caption>
+    <thead> <tr> <th>Cột 1</th> <th>Cột 2</th> </tr> </thead>
+    <tbody> <tr> <td>A</td>     <td>B</td>     </tr> </tbody>
+    <tfoot> <tr> <td colspan="2">Tổng</td>      </tr> </tfoot>
+  </table>
+  - tr = table row (hàng), th = header cell, td = data cell.
+  - colspan="n": gộp n cột; rowspan="n": gộp n hàng.
+  - Mỗi hàng phải có tổng số cột bằng nhau (tính cả colspan).
+  - Quy tắc: bảng CHỈ dùng cho DỮ LIỆU DẠNG BẢNG. Không dùng bảng để
+    dàn trang (cách làm của những năm 2000) - dùng Flexbox/Grid.
+  - CSS border-collapse: collapse -> gộp viền ô thành viền đơn.
+
+4.7. FORM (biểu mẫu)
+  <form action="url-nhan-du-lieu" method="get|post">
+  - action: nơi gửi dữ liệu (thường là một trang xử lý trên server).
+  - method:
+      GET  : dữ liệu nối vào URL (?hoTen=An&email=...). Dùng cho tìm kiếm.
+      POST : gửi trong phần thân request, không hiện trên URL.
+             Dùng cho đăng nhập, đăng ký, gửi dữ liệu.
+  Các thẻ trong form:
+  +----------------------+--------------------------------------------+
+  | <label for="x">      | Nhãn. for trùng với id của ô nhập.         |
+  | <input type="text">  | Chữ một dòng                               |
+  | <input type="email"> | Email (tự kiểm tra có @)                   |
+  | <input type="password">| Mật khẩu (hiện dấu chấm)                 |
+  | <input type="number">| Số (có min, max, step)                     |
+  | <input type="date">  | Chọn ngày                                  |
+  | <input type="radio"> | Chọn 1 trong nhiều (cùng name = cùng nhóm) |
+  | <input type="checkbox">| Ô tích, chọn nhiều                       |
+  | <input type="file">  | Chọn file tải lên                          |
+  | <select><option>     | Danh sách thả xuống                        |
+  | <textarea>           | Chữ nhiều dòng (CÓ thẻ đóng)               |
+  | <button type="submit">| Nút gửi form                              |
+  | <button type="button">| Nút thường (dùng với JS)                  |
+  | <button type="reset"> | Nút xóa trắng form                        |
+  +----------------------+--------------------------------------------+
+  Thuộc tính hay dùng:
+    id          : để label và JS tìm tới
+    name        : TÊN của dữ liệu khi gửi lên server (thiếu name thì ô
+                  đó KHÔNG được gửi đi!)
+    value       : giá trị gửi lên (với radio, checkbox, option)
+    placeholder : chữ gợi ý mờ. KHÔNG thay thế cho label.
+    required    : bắt buộc nhập
+    minlength / maxlength, min / max, pattern : ràng buộc dữ liệu
+    checked / selected : chọn sẵn
+    disabled    : vô hiệu hóa
+  LƯU Ý BẢO MẬT: kiểm tra dữ liệu ở trình duyệt (required, type=email)
+  chỉ giúp người dùng; người xấu có thể bỏ qua dễ dàng. Server LUÔN
+  phải kiểm tra lại.
+
+4.8. id và class - KHÁC NHAU THẾ NÀO?
+  +-----------------+--------------------------+-------------------------+
+  |                 | id                       | class                   |
+  +-----------------+--------------------------+-------------------------+
+  | Số lượng        | DUY NHẤT trong 1 trang   | Dùng lại nhiều lần      |
+  | Mỗi phần tử có  | Tối đa 1 id              | Nhiều class (cách nhau  |
+  |                 |                          | bằng dấu cách)          |
+  | CSS chọn bằng   | #ten-id                  | .ten-class              |
+  | Dùng cho        | Neo link (#), JS, label  | Trang trí bằng CSS      |
+  +-----------------+--------------------------+-------------------------+
+  Quy tắc đặt tên:
+   - Không có dấu cách, không bắt đầu bằng số, không dấu tiếng Việt.
+   - CSS hay dùng kebab-case: site-header, nut-chinh
+   - id cho JS hay dùng camelCase: menuToggle, contactForm
+   - Tên nói lên Ý NGHĨA/CHỨC NĂNG (nut-chinh), không nói lên hình thức
+     (chu-mau-do) - vì mai kia đổi màu thì tên sai.
+
+
+=====================================================================
+PHẦN 5. CSS - TRANG TRÍ GIAO DIỆN
+=====================================================================
+
+5.1. CSS là gì?
+  CSS = Cascading Style Sheets = "Bảng kiểu xếp tầng".
+  Dùng để quy định màu sắc, font chữ, kích thước, khoảng cách, bố cục,
+  hiệu ứng...
+
+5.2. Cú pháp
+      bo-chon {
+          thuoc-tinh: gia-tri;
+          thuoc-tinh: gia-tri;
+      }
+  Ví dụ:
+      h1 { color: red; font-size: 32px; }
+  - Mỗi khai báo kết thúc bằng dấu chấm phẩy ;
+  - Cả nhóm khai báo nằm trong { } gọi là "khối khai báo".
+
+5.3. Ba cách gắn CSS (thứ tự ưu tiên tăng dần: 3 < 2 < 1 khi cùng bộ chọn)
+  1) Inline   : <p style="color: red;">       - chỉ dùng khi test nhanh.
+  2) Internal : <style>...</style> trong <head> - file mẫu dùng cách này
+                để bạn xem mọi thứ trong 1 file.
+  3) External : <link rel="stylesheet" href="css/style.css">
+                -> CÁCH CHUẨN cho dự án thật: nhiều trang dùng chung 1
+                file CSS, trình duyệt lưu cache nên tải nhanh hơn.
+
+5.4. BỘ CHỌN (Selector) - chọn phần tử nào để trang trí
+  +---------------------+----------------------------------------------+
+  | *                   | Tất cả phần tử                               |
+  | p                   | Theo tên thẻ: mọi thẻ <p>                    |
+  | .card               | Theo class: mọi phần tử có class="card"      |
+  | #menuToggle         | Theo id                                      |
+  | h1, h2, h3          | Nhóm: áp dụng cho cả h1, h2 và h3            |
+  | .nav a              | Con cháu: mọi <a> nằm (ở cấp bất kỳ) trong   |
+  |                     | .nav                                         |
+  | .about-inner > img  | Con trực tiếp: chỉ img là con cấp 1          |
+  | .nav.open           | Kết hợp (viết liền): phần tử có CẢ 2 class   |
+  | input[type="email"] | Theo thuộc tính                              |
+  | a:hover             | Pseudo-class: khi rê chuột                   |
+  | input:focus         | Pseudo-class: khi đang được chọn/gõ          |
+  | tr:nth-child(even)  | Pseudo-class: con thứ chẵn (odd = lẻ, 3 =    |
+  |                     | thứ 3, 2n+1...)                              |
+  | :root               | Phần tử gốc (thẻ html)                       |
+  | p::first-line       | Pseudo-element: dòng đầu tiên của p          |
+  | .x::before/::after  | Pseudo-element: chèn nội dung trước/sau      |
+  +---------------------+----------------------------------------------+
+
+5.5. CASCADE, SPECIFICITY, INHERITANCE - 3 quy tắc quyết định CSS
+  Khi nhiều quy tắc cùng áp vào một phần tử, cái nào thắng?
+
+  a) SPECIFICITY (độ đặc hiệu) - bộ chọn càng "cụ thể" càng ưu tiên:
+       inline style   > #id   > .class, :hover, [attr]   > thẻ, ::before
+       (1,0,0,0)        (0,1,0,0)  (0,0,1,0)               (0,0,0,1)
+     Ví dụ: ".nav a" (0,0,1,1) thắng "a" (0,0,0,1).
+     Đó là lý do trong file mẫu ".nav a { color: ... }" ghi đè được
+     màu chung "a { color: ... }".
+
+  b) CASCADE (xếp tầng) - cùng độ đặc hiệu thì quy tắc VIẾT SAU thắng.
+     -> Vì vậy @media đặt ở CUỐI file để ghi đè quy tắc phía trên.
+
+  c) INHERITANCE (kế thừa) - một số thuộc tính tự truyền từ cha xuống
+     con: color, font-family, font-size, line-height, text-align...
+     -> Chỉ cần đặt font cho body, cả trang dùng font đó.
+     Các thuộc tính về hộp (margin, padding, border, width, background)
+     KHÔNG kế thừa. Ô nhập form không kế thừa font -> phải viết
+     font-family: inherit;
+
+  d) !important: ép thắng mọi thứ. HẠN CHẾ dùng vì làm code khó sửa.
+
+5.6. ĐƠN VỊ ĐO
+  Tuyệt đối:
+    px      : điểm ảnh. Dễ hiểu, dùng nhiều nhất cho người mới.
+  Tương đối:
+    %       : phần trăm so với phần tử cha.
+    em      : so với font-size của chính phần tử (hoặc cha).
+    rem     : so với font-size của thẻ <html> (mặc định 16px -> 1rem=16px).
+              Nên dùng cho cỡ chữ để người dùng phóng to chữ được.
+    vw / vh : % chiều rộng / chiều cao màn hình (100vh = cao bằng màn hình).
+    fr      : "phần" không gian còn trống - chỉ dùng trong Grid.
+  Số không đơn vị: line-height: 1.6 (= 1.6 lần cỡ chữ), opacity: 0.9.
+
+5.7. MÀU SẮC
+    Tên màu  : red, white, transparent
+    HEX      : #2563eb  (#RRGGBB, mỗi cặp 00-ff), viết tắt #fff = #ffffff
+    RGB      : rgb(37, 99, 235)  (mỗi kênh 0-255)
+    RGBA     : rgba(0, 0, 0, 0.08)  (a = alpha = độ trong suốt 0-1)
+    HSL      : hsl(220, 83%, 53%)  (sắc độ, độ bão hòa, độ sáng)
+    Gradient : linear-gradient(135deg, màu1, màu2)  - dùng với background
+
+5.8. CÁC THUỘC TÍNH HAY DÙNG (có trong file mẫu)
+  Chữ:
+    color, font-family, font-size, font-weight (normal/bold/100-900),
+    line-height, text-align (left/center/right/justify),
+    text-decoration (none/underline), text-transform (uppercase)
+  Nền & viền:
+    background-color, background (viết tắt, cả gradient/ảnh),
+    border: 1px solid #ccc  (độ dày - kiểu - màu),
+    border-radius (bo góc; 50% = hình tròn), box-shadow (đổ bóng)
+  Kích thước:
+    width, height, max-width, min-height
+  Khác:
+    opacity, cursor: pointer, list-style: none, overflow (hidden/auto)
+  Hiệu ứng:
+    transition: color 0.2s   -> thay đổi MƯỢT trong 0.2 giây thay vì tức thì
+    transform: translateY(-4px), scale(1.1), rotate(45deg)
+
+5.9. VIẾT TẮT 4 GIÁ TRỊ (margin, padding, border-radius...)
+    margin: 10px;                  -> cả 4 phía 10px
+    margin: 10px 20px;             -> trên-dưới 10px, trái-phải 20px
+    margin: 10px 20px 30px;        -> trên 10, trái-phải 20, dưới 30
+    margin: 10px 20px 30px 40px;   -> trên, phải, dưới, trái
+                                      (theo CHIỀU KIM ĐỒNG HỒ từ 12h)
+    margin: 0 auto;                -> căn giữa khối theo chiều ngang
+                                      (khối phải có width/max-width)
+
+5.10. BIẾN CSS (Custom Properties)
+    :root { --mau-chinh: #2563eb; }       khai báo
+    a     { color: var(--mau-chinh); }    sử dụng
+  Lợi ích: đổi giao diện toàn trang chỉ bằng 1 dòng; dùng để làm
+  chế độ sáng/tối (dark mode).
+  Thử ngay: sửa --mau-chinh thành #dc2626 (đỏ) trong index.html và F5.
+
+5.11. RESET CSS
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+  Trình duyệt tự thêm margin cho body, h1, p, ul... mỗi trình duyệt một
+  kiểu. Reset về 0 để tự mình kiểm soát hoàn toàn.
+
+
+=====================================================================
+PHẦN 6. BOX MODEL - MÔ HÌNH HỘP (cực kỳ quan trọng)
+=====================================================================
+
+Mọi phần tử HTML đều là một CÁI HỘP gồm 4 lớp (từ trong ra ngoài):
+
+  +-------------------------------------------+
+  |                 MARGIN                    |  <- khoảng cách BÊN NGOÀI,
+  |   +-----------------------------------+   |     đẩy các hộp khác ra xa
+  |   |             BORDER                |   |  <- đường viền
+  |   |   +---------------------------+   |   |
+  |   |   |         PADDING           |   |   |  <- khoảng đệm BÊN TRONG,
+  |   |   |   +-------------------+   |   |   |     giữa viền và nội dung
+  |   |   |   |     CONTENT       |   |   |   |  <- nội dung (chữ, ảnh)
+  |   |   |   +-------------------+   |   |   |
+  |   |   +---------------------------+   |   |
+  |   +-----------------------------------+   |
+  +-------------------------------------------+
+
+  box-sizing: content-box (mặc định):
+     width = chỉ phần CONTENT.
+     width:300px + padding:20px + border:2px -> hộp thực tế rộng 344px. Khó tính!
+  box-sizing: border-box (file mẫu dùng):
+     width = content + padding + border.
+     width:300px -> hộp luôn rộng đúng 300px. Dễ tính!
+
+  Background tô màu cả content + padding (không tô margin).
+  Margin dọc của 2 khối liền nhau sẽ "gộp" (margin collapse): margin
+  dưới 20px + margin trên 30px -> khoảng cách 30px, không phải 50px.
+
+  MẸO: Bấm F12 -> chọn một phần tử -> tab "Computed" để xem hình box
+  model thực tế của nó.
+
+
+=====================================================================
+PHẦN 7. BỐ CỤC: DISPLAY, FLEXBOX, GRID, POSITION
+=====================================================================
+
+7.1. display - kiểu hiển thị
+  block        : chiếm CẢ DÒNG, xếp chồng dọc. Nhận width/height/margin.
+                 Ví dụ mặc định: div, p, h1-h6, ul, li, section, header...
+  inline       : nằm CÙNG DÒNG với chữ, rộng vừa nội dung. KHÔNG nhận
+                 width/height, margin trên-dưới không có tác dụng.
+                 Ví dụ: a, span, strong, em, img(đặc biệt)...
+  inline-block : nằm cùng dòng NHƯNG nhận width/height/padding đầy đủ.
+                 -> dùng cho nút .nut trong file mẫu.
+  none         : ẨN hoàn toàn (không chiếm chỗ).
+  flex / grid  : bật bố cục Flexbox / Grid cho các CON của nó.
+
+7.2. FLEXBOX - bố cục MỘT CHIỀU (một hàng hoặc một cột)
+  Đặt display:flex cho phần tử CHA (flex container), các CON (flex
+  items) sẽ tự xếp hàng.
+
+  Thuộc tính cho CHA:
+    flex-direction : row (ngang - mặc định) | column (dọc)
+    justify-content: căn theo TRỤC CHÍNH
+                     flex-start | center | flex-end |
+                     space-between (2 đầu sát mép, chia đều ở giữa) |
+                     space-around | space-evenly
+    align-items    : căn theo TRỤC PHỤ
+                     stretch (mặc định) | center | flex-start | flex-end
+    flex-wrap      : wrap -> cho phép xuống dòng khi hết chỗ
+    gap            : khoảng cách giữa các con
+
+  Thuộc tính cho CON:
+    flex: 1        -> chia đều không gian còn lại
+    flex: 2        -> chiếm gấp đôi con có flex:1
+
+  Trong file mẫu:
+    .header-inner : logo bên trái, menu bên phải
+                    (justify-content: space-between; align-items: center)
+    .nav ul       : các mục menu nằm ngang (gap: 24px)
+    .about-inner  : ảnh và chữ chia 2 cột bằng nhau (flex: 1)
+
+  Mẹo nhớ: CĂN GIỮA tuyệt đối một thứ trong khung:
+    .cha { display:flex; justify-content:center; align-items:center; }
+
+7.3. GRID - bố cục HAI CHIỀU (hàng và cột)
+    .cha {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;   /* 3 cột bằng nhau */
+        gap: 24px;
+    }
+  Một số cách khai báo cột:
+    200px 1fr          -> cột 1 cố định 200px, cột 2 chiếm phần còn lại
+    repeat(4, 1fr)     -> 4 cột bằng nhau
+    repeat(auto-fit, minmax(250px, 1fr))
+                       -> TỰ ĐỘNG đủ bao nhiêu cột thì xếp bấy nhiêu, mỗi
+                          cột tối thiểu 250px. Responsive không cần @media.
+                          (dùng cho .card-grid trong file mẫu)
+
+  Khi nào dùng Flex, khi nào dùng Grid?
+    - Flex: xếp các thứ theo 1 hàng/1 cột (menu, thanh công cụ, căn giữa).
+    - Grid: lưới nhiều hàng nhiều cột (danh sách sản phẩm, gallery,
+            bố cục tổng thể trang).
+
+7.4. POSITION - định vị
+  static   : mặc định, theo dòng chảy bình thường.
+  relative : vẫn chiếm chỗ cũ, có thể dịch bằng top/left; làm MỐC cho
+             con absolute.
+  absolute : thoát khỏi dòng chảy, định vị theo tổ tiên gần nhất có
+             position khác static. (menu mobile trong file mẫu)
+  fixed    : cố định theo màn hình, cuộn trang vẫn đứng yên (nút chat,
+             nút lên đầu trang).
+  sticky   : bình thường như static, khi cuộn tới thì "dính" lại.
+             (header trong file mẫu: position: sticky; top: 0)
+  z-index  : phần tử nào nằm trên (số lớn hơn nằm trên). Chỉ có tác
+             dụng với phần tử có position khác static.
+
+
+=====================================================================
+PHẦN 8. RESPONSIVE - HIỂN THỊ TRÊN MỌI THIẾT BỊ
+=====================================================================
+
+Responsive Web Design = trang tự điều chỉnh bố cục theo kích thước
+màn hình (máy tính, tablet, điện thoại).
+
+Các thành phần cần có:
+  1) <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     Thiếu dòng này, điện thoại sẽ hiển thị trang như máy tính thu nhỏ.
+  2) Kích thước linh hoạt: max-width, %, fr, img { max-width: 100%; }
+  3) Media Query:
+        @media (max-width: 768px) {
+            /* CSS chỉ áp dụng khi màn hình <= 768px */
+        }
+     Các mốc (breakpoint) phổ biến:
+        <= 480px  : điện thoại
+        <= 768px  : tablet dọc
+        <= 1024px : tablet ngang / laptop nhỏ
+     max-width = "từ mốc này trở XUỐNG" (desktop-first)
+     min-width = "từ mốc này trở LÊN"   (mobile-first - được khuyên dùng
+                 trong dự án thật: viết CSS cho điện thoại trước, rồi
+                 mở rộng dần cho màn hình lớn)
+
+Trong file mẫu, khi màn hình <= 768px:
+  - Menu ngang bị ẩn, hiện nút ☰.
+  - Bấm ☰ -> JS thêm class "open" -> menu xổ xuống dạng cột.
+  - Phần giới thiệu từ 2 cột chuyển thành 1 cột (flex-direction: column).
+  - Tiêu đề hero nhỏ lại.
+
+CÁCH THỬ: F12 -> bấm biểu tượng điện thoại/máy tính bảng (Toggle device
+toolbar, Ctrl+Shift+M / Cmd+Shift+M) -> chọn iPhone, iPad... hoặc kéo
+nhỏ cửa sổ trình duyệt.
+
+
+=====================================================================
+PHẦN 9. JAVASCRIPT CĂN BẢN TRONG FILE MẪU
+=====================================================================
+
+9.1. DOM (Document Object Model)
+  Khi đọc HTML, trình duyệt biến nó thành một CÂY các đối tượng gọi là
+  DOM. JavaScript thao tác với cây này để thay đổi trang mà không cần
+  tải lại.
+      document
+        └── html
+             ├── head
+             │    └── title
+             └── body
+                  ├── header
+                  ├── main
+                  └── footer
+
+9.2. Đặt script ở đâu?
+  - Cuối <body> (file mẫu): HTML đã tải hết nên JS tìm được phần tử.
+  - Hoặc trong <head> với defer: <script src="main.js" defer></script>
+    (tải song song, chạy sau khi HTML đọc xong) - cách hiện đại.
+  - File riêng: <script src="js/main.js"></script> - chuẩn cho dự án thật.
+
+9.3. Biến
+    const ten = "An";   // hằng: không gán lại được -> dùng mặc định
+    let tuoi = 20;      // biến: có thể gán lại (tuoi = 21)
+    var x = 1;          // cách cũ, tránh dùng
+  Kiểu dữ liệu: chuỗi "abc", số 10, boolean true/false, mảng [1,2,3],
+  đối tượng { hoTen: "An", tuoi: 20 }, null, undefined.
+
+9.4. Tìm phần tử
+    document.getElementById("menuToggle")   // theo id -> 1 phần tử
+    document.querySelector(".card")         // theo bộ chọn CSS -> phần tử ĐẦU TIÊN khớp
+    document.querySelectorAll(".nav a")     // -> TẤT CẢ phần tử khớp (danh sách)
+
+9.5. Thay đổi phần tử
+    el.textContent = "chữ mới";       // đổi nội dung chữ
+    el.innerHTML = "<b>đậm</b>";      // đổi nội dung có HTML (cẩn thận:
+                                      // không đưa dữ liệu người dùng
+                                      // nhập vào đây -> lỗi bảo mật XSS)
+    el.style.color = "red";           // đổi CSS trực tiếp
+    el.classList.add("open");         // thêm class
+    el.classList.remove("open");      // xóa class
+    el.classList.toggle("open");      // có thì xóa, chưa có thì thêm
+    input.value                       // lấy giá trị ô nhập
+  Quy tắc: nên dùng classList (để CSS lo phần giao diện) thay vì sửa
+  style trực tiếp -> tách biệt JS và CSS.
+
+9.6. Sự kiện (Event)
+    phanTu.addEventListener("ten-su-kien", function () { ... });
+  Sự kiện hay gặp: click, submit, input, change, keydown, mouseover,
+  scroll, load, DOMContentLoaded.
+  event.preventDefault(): chặn hành vi mặc định (form tự gửi & tải lại
+  trang, link tự chuyển trang...).
+
+9.7. Hàm
+    function chao(ten) { return "Xin chào " + ten; }   // cách truyền thống
+    const chao = (ten) => `Xin chào ${ten}`;          // arrow function
+  Template literal: chuỗi trong dấu ` (phím bên trái số 1), chèn biến
+  bằng ${...}.
+
+9.8. Ba tính năng JS trong file mẫu
+  (1) Menu mobile: click ☰ -> classList.toggle("open") -> CSS hiện menu.
+  (2) Năm ở footer: new Date().getFullYear() -> luôn đúng năm hiện tại.
+  (3) Form: chặn gửi (preventDefault), lấy tên người dùng, hiện lời cảm
+      ơn, in dữ liệu ra Console, xóa trắng form.
+
+9.9. Debug (tìm lỗi)
+  F12 (hoặc chuột phải -> Inspect) mở DevTools:
+    - Tab Elements: xem/sửa HTML & CSS trực tiếp (chỉ tạm thời).
+    - Tab Console : xem lỗi JS (màu đỏ) và kết quả console.log().
+  Thử: điền form, bấm Gửi, rồi mở tab Console để xem dữ liệu được in ra.
+
+
+=====================================================================
+PHẦN 10. QUY TẮC VÀNG KHI VIẾT CODE (BEST PRACTICES)
+=====================================================================
+
+  1.  Luôn có <!DOCTYPE html>, <html lang>, <meta charset="UTF-8">,
+      <meta viewport>, <title>.
+  2.  Viết chữ thường tên thẻ, thuộc tính; giá trị để trong dấu "".
+  3.  Đóng đúng mọi thẻ, lồng đúng thứ tự.
+  4.  Thụt lề nhất quán (2 hoặc 4 dấu cách). VS Code: Shift+Alt+F
+      (Mac: Shift+Option+F) để tự định dạng.
+  5.  Dùng thẻ ngữ nghĩa; chỉ dùng div/span khi không có thẻ phù hợp.
+  6.  HTML lo nội dung, CSS lo giao diện, JS lo hành vi. Hạn chế inline
+      style và các thuộc tính cũ như align, bgcolor, <font>, <center>.
+  7.  Ảnh luôn có alt. Ô nhập luôn có label.
+  8.  Mỗi trang 1 <h1>, tiêu đề theo thứ tự cấp bậc.
+  9.  id là duy nhất; đặt tên class/id có ý nghĩa, không dấu, không cách.
+  10. Tên file: chữ thường, không dấu, không dấu cách, dùng - hoặc _
+      (lien-he.html, anh_dai_dien.jpg). Trang chủ đặt tên index.html.
+  11. Tổ chức thư mục dự án thật:
+         du-an/
+           ├── index.html
+           ├── css/style.css
+           ├── js/main.js
+           └── images/...
+  12. Dùng đường dẫn TƯƠNG ĐỐI cho file trong dự án (images/a.jpg), không
+      dùng đường dẫn máy tính (C:\Users\... hoặc /Users/...) - lên mạng
+      sẽ bị lỗi.
+  13. Comment để giải thích "TẠI SAO", không cần giải thích điều hiển nhiên
+      (file mẫu comment rất nhiều vì mục đích học tập).
+  14. Kiểm tra code hợp lệ tại: https://validator.w3.org/
+
+
+=====================================================================
+PHẦN 11. LỖI THƯỜNG GẶP CỦA NGƯỜI MỚI
+=====================================================================
+
+  Lỗi                                   | Nguyên nhân / cách sửa
+  --------------------------------------+--------------------------------
+  Tiếng Việt bị lỗi ký tự lạ            | Thiếu <meta charset="UTF-8">
+                                        | hoặc file không lưu dạng UTF-8
+  Ảnh không hiện                        | Sai đường dẫn, sai hoa/thường
+                                        | tên file (Anh.JPG khác anh.jpg),
+                                        | sai đuôi file
+  CSS không có tác dụng                 | Sai tên class (thiếu dấu . khi
+                                        | viết bộ chọn), sai đường dẫn file
+                                        | CSS, thiếu dấu ; hoặc }, bị quy
+                                        | tắc khác ghi đè (xem specificity)
+  JS báo lỗi "Cannot read properties    | Script chạy trước khi HTML tải
+  of null"                              | xong, hoặc sai id
+  Bố cục vỡ, lộn xộn                    | Quên đóng thẻ </div>
+  Trang trên điện thoại chữ bé tí       | Thiếu meta viewport
+  Phần tử rộng hơn mong đợi             | Quên box-sizing: border-box
+  margin: 0 auto không căn giữa         | Phần tử không có width/max-width,
+                                        | hoặc là phần tử inline
+  Form gửi xong trang bị tải lại        | Hành vi mặc định -> dùng
+                                        | event.preventDefault()
+  Radio chọn được nhiều cái             | Các radio không cùng name
+
+
+=====================================================================
+PHẦN 12. BÀI TẬP TỰ LUYỆN (sửa trực tiếp trên index.html)
+=====================================================================
+
+  Cấp độ 1 - HTML
+  [ ] Thêm mục menu "Blog" và một <section id="blog"> tương ứng.
+  [ ] Thêm card dịch vụ thứ 4 vào phần Dịch vụ.
+  [ ] Thêm hàng "Doanh nghiệp" vào bảng giá.
+  [ ] Thêm ô nhập số điện thoại (type="tel") vào form.
+
+  Cấp độ 2 - CSS
+  [ ] Đổi màu chủ đạo của cả trang chỉ bằng cách sửa biến --mau-chinh.
+  [ ] Đổi font chữ toàn trang (thử: Georgia, serif).
+  [ ] Làm ảnh ở phần Giới thiệu thành hình tròn (border-radius: 50%,
+      cần ảnh vuông).
+  [ ] Đổi .card-grid thành đúng 2 cột (grid-template-columns: 1fr 1fr).
+
+  Cấp độ 3 - JavaScript
+  [ ] Thêm nút "Đổi chế độ tối" - bấm vào thì toggle class "dark" cho
+      body, và viết CSS body.dark { background: #0f172a; color: #fff; }.
+  [ ] Hiện thông báo lỗi (màu đỏ) nếu họ tên ngắn hơn 3 ký tự.
+  [ ] Thêm nút "Lên đầu trang" chỉ hiện khi cuộn xuống quá 300px
+      (gợi ý: sự kiện "scroll", window.scrollY).
+
+  Cấp độ 4 - Tổ chức dự án
+  [ ] Tách CSS ra file css/style.css và JS ra file js/main.js,
+      rồi gắn lại bằng <link> và <script src="..." defer>.
+
+
+=====================================================================
+PHẦN 13. TÀI LIỆU THAM KHẢO
+=====================================================================
+
+  - MDN Web Docs (chuẩn nhất, có tiếng Việt một phần):
+      https://developer.mozilla.org/vi/
+  - W3Schools (dễ hiểu, có "Try it yourself"):
+      https://www.w3schools.com/
+  - Trò chơi học Flexbox: https://flexboxfroggy.com/
+  - Trò chơi học Grid   : https://cssgridgarden.com/
+  - Kiểm tra HTML hợp lệ: https://validator.w3.org/
+  - Tra cứu trình duyệt nào hỗ trợ thuộc tính nào: https://caniuse.com/
+
+  Extension VS Code nên cài:
+  - Live Server: tự tải lại trình duyệt mỗi khi lưu file
+    (chuột phải index.html -> "Open with Live Server").
+  - Prettier: tự định dạng code gọn đẹp.
+
+=====================================================================
+                              HẾT
+=====================================================================

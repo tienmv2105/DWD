@@ -1,0 +1,67 @@
+<!--
+    Khai báo loại tài liệu: cho trình duyệt biết đây là HTML5.
+    Dòng này không phải là một thẻ HTML thông thường.
+-->
+<!DOCTYPE html>
+<!--
+    Thẻ <html> là phần tử gốc, bao bọc toàn bộ tài liệu HTML.
+    Thuộc tính lang khai báo ngôn ngữ chính của nội dung (vi = tiếng Việt),
+    giúp công cụ tìm kiếm và công nghệ hỗ trợ đọc nội dung chính xác hơn.
+-->
+<html lang="vi">
+    <!-- <head> chứa thông tin mô tả tài liệu, không phải nội dung hiển thị chính. -->
+    <head>
+        <!--
+            charset="utf-8" đặt bảng mã ký tự UTF-8 để hiển thị tiếng Việt
+            có dấu đúng cách.
+        -->
+        <meta charset="utf-8">
+        <!--
+            <title> đặt tên trang trên tab trình duyệt và trong kết quả tìm kiếm.
+            Thẻ này thuộc <head>, không phải tiêu đề nhìn thấy trong trang.
+        -->
+        <title>Các tag cơ bản</title>
+    </head>
+    <!-- <body> chứa nội dung chính được hiển thị trên trang web. -->
+    <body>
+        <!--
+            <h1> là tiêu đề cấp cao nhất của nội dung trang.
+            Tiêu đề HTML biểu thị cấu trúc/phân cấp nội dung; nên dùng theo thứ tự
+            hợp lý, không chọn cấp tiêu đề chỉ để lấy cỡ chữ.
+            Căn giữa là trình bày nên được đặt bằng CSS, không dùng thuộc tính align
+            đã lỗi thời trong HTML hiện đại.
+        -->
+        <h1 style="text-align: center;">Bài 01: Sử dụng các tag cơ bản</h1>
+
+        <!--
+            <h2> là tiêu đề cấp dưới của <h1>.
+            Thuộc tính style chứa CSS viết trực tiếp (inline CSS).
+            Cú pháp một khai báo CSS là tên-thuộc-tính: giá-trị; — ở đây,
+            text-decoration: underline tạo đường gạch dưới.
+        -->
+        <h2 style="text-decoration: underline;">Yêu cầu:</h2>
+
+        <!--
+            <h3> là tiêu đề cấp dưới của <h2>. Mỗi phần tử HTML chỉ được khai báo
+            một thuộc tính cùng tên; vì vậy các quy tắc CSS phải nằm chung trong
+            một thuộc tính style, phân cách bằng dấu chấm phẩy.
+            font-weight: bold làm chữ đậm; thẻ tiêu đề vốn thường đã được trình duyệt
+            hiển thị đậm, nhưng khai báo này được giữ để minh họa CSS.
+        -->
+        <h3 style="text-align: left; font-weight: bold;">
+            Thiết kế trang web có nội dung như sau
+        </h3>
+
+        <!--
+            <p> biểu thị một đoạn văn. CSS text-align: center căn giữa nội dung.
+            <br> ngắt dòng ngay tại vị trí đặt thẻ, nhưng không mở/đóng như phần tử
+            thông thường: đây là phần tử rỗng (void element), không viết </br>.
+            Chỉ dùng <br> khi cần ngắt dòng trong cùng một nội dung, không dùng
+            để tạo khoảng cách giữa các đoạn.
+        -->
+        <p style="text-align: center;">
+            Lập trình web<br>
+            Chào mừng các bạn đến với ngôn ngữ HTML
+        </p>
+    </body>
+</html>

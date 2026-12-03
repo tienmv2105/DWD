@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>s9_Table</title>
+    <style>
+        table, td, th{
+            border: solid green;
+            border-collapse: collapse;
+        }
+        th, td{
+            width: 100px;
+            text-align: center;
+        }
+        .total{
+            font-weight: bold;
+        }
+        .thank{
+            font-style: italic;
+            color: red;
+        }
+        td:nth-child(5){
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>SubTotal</th>
+        </tr>
+        <tr>
+            <th>P01</th>
+            <th>Iphone 18</th>
+            <th>2000</th>
+            <th>1</th>
+            <th>2000</th>
+        </tr>
+        <tr>
+            <th>P02</th>
+            <th>Iphone 17</th>
+            <th>1000</th>
+            <th>2</th>
+            <th>2000</th>
+        </tr>
+        <tr>
+            <td class="total" colspan="4">Total</td>
+            <td class="total" rowspan="2">4000</td>
+        </tr>
+        <tr>
+            <td class="thank" colspan=" 4">Thank you!</td>
+        </tr>
+        <caption>Detai Information</caption>
+    </table>
+</body>
+</html>
